@@ -9,8 +9,8 @@ function FeaturedInfo() {
         <span className="featuredTitle">Revanue</span>
         <div className="featuredMoneyContainer">
           <span className="featuredMoney">$2,412</span>
-          <span className="featuredMoneyRate">
-            -11.4 <ArrowDownward />
+          <span className="featuredMoneyRate" >
+            -11.4 <ArrowDownward className="featuredIcon negative" />
           </span>
         </div>
         <span className="featuredSub">Compared To Last Month</span>
