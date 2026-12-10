@@ -8,11 +8,11 @@ import {
   Storefront,
   AttachMoney,
   BarChart,
-  Mail,
+  MailOutlined,
   DynamicFeed,
-  ChatBubble,
-  Work,
-  Report,
+  ForumOutlined,
+  WorkOutlineOutlined,
+  ReportOutlined,
 } from "@mui/icons-material";
 
 function Sidebar() {
@@ -63,7 +63,7 @@ function Sidebar() {
           <h3 className="sidebarTitle">Notifications</h3>
           <ul className="sidebarList">
             <li className="sidebarListItem">
-              <Mail className="sidebarIcon" />
+              <MailOutlined className="sidebarIcon" />
               Mail
             </li>
             <li className="sidebarListItem">
@@ -71,7 +71,7 @@ function Sidebar() {
               Feedback
             </li>
             <li className="sidebarListItem">
-              <ChatBubble className="sidebarIcon" />
+              <ForumOutlined className="sidebarIcon" />
               Messages
             </li>
           </ul>
@@ -81,7 +81,7 @@ function Sidebar() {
           <h3 className="sidebarTitle">Staff</h3>
           <ul className="sidebarList">
             <li className="sidebarListItem">
-              <Work className="sidebarIcon" />
+              <WorkOutlineOutlined className="sidebarIcon" />
               Manage
             </li>
             <li className="sidebarListItem">
@@ -89,7 +89,7 @@ function Sidebar() {
               Analytics
             </li>
             <li className="sidebarListItem">
-              <Report className="sidebarIcon" />
+              <ReportOutlined className="sidebarIcon" />
               Reports
             </li>
           </ul>
