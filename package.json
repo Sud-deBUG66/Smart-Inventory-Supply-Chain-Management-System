@@ -15,9 +15,13 @@
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "@mui/x-data-grid": "^9.19.0",
+    "axios": "^1.22.0",
+    "date-fns": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
     "react-router-dom": "^7.18.7",
+    "react-toastify": "^11.2.0",
     "recharts": "^3.11.3"
   },
   "devDependencies": {
