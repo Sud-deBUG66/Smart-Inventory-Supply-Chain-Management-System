@@ -2,7 +2,7 @@ import React from "react";
 import "./user.css";
 import {
   CalendarToday,
-  LocationSearching,
+  MyLocation,
   MailOutlined,
   PermIdentity,
   PhoneAndroid,
@@ -52,7 +52,7 @@ function User() {
               <span className="userShowInfoTitle">annabeck99@gmail.com</span>
             </div>
             <div className="userShowInfo">
-              <LocationSearching className="userShowIcon" />
+              <MyLocation className="userShowIcon" />
               <span className="userShowInfoTitle">New York | USA</span>
             </div>
           </div>
