@@ -1,8 +1,7 @@
-
 import { createContext, useState, useMemo } from "react";
 import { createTheme } from "@mui/material/styles";
 
-// PREMIUM COLOR TOKENS
+
 export const tokens = (mode) => ({
   ...(mode === "dark"
     ? {
@@ -129,7 +128,6 @@ export const tokens = (mode) => ({
     }),
 });
 
-// THEME SETTINGS
 export const themeSettings = (mode) => {
   const colors = tokens(mode);
   const isDark = mode === "dark";
@@ -334,12 +332,10 @@ export const themeSettings = (mode) => {
   };
 };
 
-// COLOR MODE CONTEXT
 export const ColorModeContext = createContext({
   toggleColorMode: () => { },
 });
 
-// CUSTOM THEME HOOK
 export const useMode = () => {
   const [mode, setMode] = useState("light");
 
