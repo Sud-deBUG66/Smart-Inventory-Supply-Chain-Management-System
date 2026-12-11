@@ -14,18 +14,9 @@ export const userData = [
 ];
 
 export const productData = [
-    {
-        name: "Jan",
-        "Sales": 4000,
-    },
-    {
-        name: "Feb",
-        "Sales": 3000,
-    },
-    {
-        name: "Mar",
-        "Sales": 5000,
-    },
+    { month: "Jan", sales: 400, revenue: 240 },
+    { month: "Feb", sales: 300, revenue: 139 },
+    { month: "Mar", sales: 500, revenue: 380 },
 ];
 
 export const userRows = [
