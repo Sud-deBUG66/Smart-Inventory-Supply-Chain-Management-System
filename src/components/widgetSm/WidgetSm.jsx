@@ -1,10 +1,14 @@
 import React from "react";
 import "./widgetSm.css";
 import { Visibility } from "@mui/icons-material";
+import { useTheme } from "@mui/material";
 
 function WidgetSm() {
+  
+  const theme = useTheme();
+
   return (
-    <div className="widgetSm">
+   <div className={`widgetSm ${theme.palette.mode}`}>
       <span className="widgetSmTitle">New Join Members</span>
       <ul className="widgetSmList">
         <li className="widgetSmListItem">

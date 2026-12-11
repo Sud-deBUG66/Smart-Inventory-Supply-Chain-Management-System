@@ -1,8 +1,24 @@
 .widgetLg {
     flex: 2;
+    padding: 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.widgetLg.light {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #E2E8F0;
     -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
     box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
-    padding: 20px;
+}
+
+.widgetLg.dark {
+    background-color: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+    -webkit-box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
+    box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
 }
 
 .widgetLgTitle {
@@ -12,11 +28,20 @@
 
 .widgetLgTable {
     width: 100%;
-    border-spacing: 20px;
+    border-spacing: 0 15px;
 }
 
 .widgetLgTh {
     text-align: left;
+    padding-bottom: 10px;
+}
+
+.widgetLg.light .widgetLgTh {
+    color: #64748B;
+}
+
+.widgetLg.dark .widgetLgTh {
+    color: #94A3B8;
 }
 
 .widgetLgUser {
@@ -36,6 +61,16 @@
 .widgetLgDate,
 .widgetLgAmount {
     font-weight: 300;
+}
+
+.widgetLg.light .widgetLgDate,
+.widgetLg.light .widgetLgAmount {
+    color: #475569;
+}
+
+.widgetLg.dark .widgetLgDate,
+.widgetLg.dark .widgetLgAmount {
+    color: #CBD5E1;
 }
 
 .widgetLgButton {
@@ -58,5 +93,4 @@
 .widgetLgButton.Pending {
     background-color: #ebf1fe;
     color: #2a7ade;
-
 }

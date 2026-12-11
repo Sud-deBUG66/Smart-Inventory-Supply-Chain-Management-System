@@ -1,53 +1,55 @@
 .userList {
     flex: 4;
+    padding: 25px;
+    min-width: 0;
+    color: inherit;
+}
+
+.userListHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.userListHeader h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
 }
 
 .userListUser {
     display: flex;
     align-items: center;
+    gap: 12px;
 }
 
 .userListImg {
-    width: 32px;
-    height: 32px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     object-fit: cover;
-    margin-right: 10px;
 }
 
 .userListActions {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    gap: 15px;
-    width: 100%;
-    height: 100%;
+    gap: 8px;
 }
 
-.userListEditLink {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+.userStatus {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.userListEdit {
-    border: none;
-    border-radius: 10px;
-    padding: 5px 10px;
-    background-color: #3bb077;
-    color: white;
-    cursor: pointer;
-    margin: 0;
+.userStatus.active {
+    color: #10B981;
+    background-color: rgba(16, 185, 129, 0.12);
 }
 
-.userListDelete {
-    color: red;
-    cursor: pointer;
-    font-size: 28px !important;
-    display: block !important;
-    flex-shrink: 0;
-} 
-
-
-
+.userStatus.inactive {
+    color: #EF4444;
+    background-color: rgba(239, 68, 68, 0.12);
+}

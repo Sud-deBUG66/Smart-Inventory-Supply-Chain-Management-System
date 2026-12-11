@@ -1,6 +1,15 @@
 .user {
     flex: 4;
     padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.user.light {
+    color: #1e293b;
+}
+
+.user.dark {
+    color: #F8FAFC;
 }
 
 .userTitleContainer {
@@ -9,35 +18,47 @@
     justify-content: space-between;
 }
 
-.userAddButton {
-    width: 80px;
-    border: none;
-    padding: 5px;
-    background-color: teal;
-    border-radius: 5px;
-    cursor: pointer;
-    color: white;
-    font-size: 16px;
+.userTitle {
+    font-size: 30px;
 }
 
 .userContainer {
     display: flex;
     margin-top: 20px;
+    gap: 20px;
+}
+
+.userShow,
+.userUpdate {
+    padding: 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
 .userShow {
     flex: 1;
-    padding: 20px;
-    -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
-    box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
 }
 
 .userUpdate {
     flex: 2;
-    padding: 20px;
+}
+
+.user.light .userShow,
+.user.light .userUpdate {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #E2E8F0;
     -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
     box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
-    margin-left: 20px;
+}
+
+.user.dark .userShow,
+.user.dark .userUpdate {
+    background-color: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+    -webkit-box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
+    box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
 }
 
 .userShowTop {
@@ -66,21 +87,45 @@
     font-weight: 300;
 }
 
+.user.light .userShowUserTitle {
+    color: #64748B;
+}
+
+.user.dark .userShowUserTitle {
+    color: #94A3B8;
+}
+
 .userShowBottom {
     margin-top: 20px;
 }
 
 .userShowTitle {
+    display: block;
     font-size: 14px;
     font-weight: 600;
-    color: rgb(175, 170, 170);
+    margin-bottom: 10px;
+}
+
+.user.light .userShowTitle {
+    color: #94A3B8;
+}
+
+.user.dark .userShowTitle {
+    color: #94A3B8;
 }
 
 .userShowInfo {
     display: flex;
     align-items: center;
     margin: 20px 0px;
-    color: #444;
+}
+
+.user.light .userShowInfo {
+    color: #475569;
+}
+
+.user.dark .userShowInfo {
+    color: #CBD5E1;
 }
 
 .userShowIcon {
@@ -99,7 +144,12 @@
 .userUpdateForm {
     display: flex;
     justify-content: space-between;
+    gap: 20px;
     margin-top: 20px;
+}
+
+.userUpdateLeft {
+    flex: 1;
 }
 
 .userUpdateItem {
@@ -108,16 +158,47 @@
     margin-top: 10px;
 }
 
-.userUpdateItem>label {
+.userUpdateItem > label {
     margin-bottom: 5px;
     font-size: 14px;
 }
 
+.user.light .userUpdateItem > label {
+    color: #475569;
+}
+
+.user.dark .userUpdateItem > label {
+    color: #CBD5E1;
+}
+
 .userUpdateInput {
+    width: 100%;
+    max-width: 250px;
+    height: 35px;
     border: none;
-    width: 250px;
-    height: 30px;
-    border-bottom: 1px solid gray;
+    outline: none;
+    background: transparent;
+    border-bottom: 1px solid;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.user.light .userUpdateInput {
+    color: #1e293b;
+    border-color: #CBD5E1;
+}
+
+.user.dark .userUpdateInput {
+    color: #F8FAFC;
+    border-color: #475569;
+}
+
+.userUpdateInput::placeholder {
+    color: #94A3B8;
+}
+
+.userUpdateInput:focus {
+    border-color: #3B82F6;
 }
 
 .userUpdateRight {
@@ -135,21 +216,26 @@
     width: 250px;
     height: 280px;
     border-radius: 10px;
-    object-fit:cover;
+    object-fit: cover;
     margin-right: 20px;
 }
 
 .userUpdateIcon {
     cursor: pointer;
+    color: #3B82F6;
 }
 
 .userUpdateButton {
     border-radius: 5px;
     border: none;
-    padding: 5px;
+    padding: 8px 15px;
     cursor: pointer;
-    background-color: darkblue;
+    background-color: #2563EB;
     color: white;
     font-weight: 600;
     margin-right: 35px;
+}
+
+.userUpdateButton:hover {
+    background-color: #1D4ED8;
 }

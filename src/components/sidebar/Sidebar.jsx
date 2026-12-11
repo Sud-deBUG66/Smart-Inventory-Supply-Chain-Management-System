@@ -15,10 +15,23 @@ import {
   ReportOutlined,
 } from "@mui/icons-material";
 import { Link } from "react-router-dom";
+import { useTheme } from "@mui/material";
 
 function Sidebar() {
+  const theme = useTheme();
+
   return (
-    <div className="sidebar">
+    <div
+      className="sidebar"
+      style={{
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        "--sidebar-hover":
+          theme.palette.mode === "dark"
+            ? "rgba(255,255,255,0.08)"
+            : "rgba(0,0,0,0.06)",
+      }}
+    >
       <div className="sidebarWrapper">
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">Dashboard</h3>

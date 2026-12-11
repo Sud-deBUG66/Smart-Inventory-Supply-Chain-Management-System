@@ -1,13 +1,21 @@
 import React from "react";
 import "./widgetLg.css";
+import { useTheme } from "@mui/material";
 
 function WidgetLg() {
+  
+  const theme = useTheme();
+
   const Button = ({ type }) => {
-    return <button className={"widgetLgButton " + type}>{type}</button>;
+    return (
+      <button className={`widgetLgButton ${type} ${theme.palette.mode}`}>
+        {type}
+      </button>
+    );
   };
 
   return (
-    <div className="widgetLg">
+    <div className={`widgetLg ${theme.palette.mode}`}>
       <h3 className="widgetLgTitle">Latest transactions</h3>
       <table className="widgetLgTable">
         <tr className="widgetLgTr">

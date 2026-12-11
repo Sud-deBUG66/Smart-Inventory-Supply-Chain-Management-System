@@ -1,38 +1,49 @@
 import React from "react";
 import "./featuredinfo.css";
-import { ArrowDownward, ArrowUpward} from "@mui/icons-material";
+import { ArrowDownward, ArrowUpward } from "@mui/icons-material";
+import { useTheme } from "@mui/material";
 
 function FeaturedInfo() {
+  const theme = useTheme();
+
   return (
     <div className="featured">
-      <div className="featuredItem">
-        <span className="featuredTitle">Revanue</span>
+      <div className={`featuredItem ${theme.palette.mode}`}>
+        <span className="featuredTitle">Revenue</span>
+
         <div className="featuredMoneyContainer">
           <span className="featuredMoney">$2,412</span>
-          <span className="featuredMoneyRate" >
+          <span className="featuredMoneyRate">
             -11.4 <ArrowDownward className="featuredIcon negative" />
           </span>
         </div>
+
         <span className="featuredSub">Compared To Last Month</span>
       </div>
-      <div className="featuredItem">
+
+      <div className={`featuredItem ${theme.palette.mode}`}>
         <span className="featuredTitle">Sales</span>
+
         <div className="featuredMoneyContainer">
           <span className="featuredMoney">$4,415</span>
           <span className="featuredMoneyRate">
             -1.4 <ArrowDownward className="featuredIcon negative" />
           </span>
         </div>
+
         <span className="featuredSub">Compared to last month</span>
       </div>
-      <div className="featuredItem">
+
+      <div className={`featuredItem ${theme.palette.mode}`}>
         <span className="featuredTitle">Cost</span>
+
         <div className="featuredMoneyContainer">
           <span className="featuredMoney">$2,225</span>
           <span className="featuredMoneyRate">
             +2.4 <ArrowUpward className="featuredIcon" />
           </span>
         </div>
+
         <span className="featuredSub">Compared to last month</span>
       </div>
     </div>

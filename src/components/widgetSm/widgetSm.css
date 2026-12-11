@@ -1,9 +1,25 @@
 .widgetSm {
     flex: 1;
-    -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
-    box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
     padding: 20px;
     margin-right: 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.widgetSm.light {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #E2E8F0;
+    -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
+    box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
+}
+
+.widgetSm.dark {
+    background-color: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+    -webkit-box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
+    box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
 }
 
 .widgetSmTitle {
@@ -29,15 +45,25 @@
     align-items: center;
     justify-content: space-between;
     margin: 20px 0px;
+    gap: 10px;
 }
 
 .widgetSmUser {
     display: flex;
     flex-direction: column;
+    flex: 1;
 }
 
 .widgetSmUsername {
     font-weight: 600;
+}
+
+.widgetSm.light .widgetSmUserTitle {
+    color: #64748B;
+}
+
+.widgetSm.dark .widgetSmUserTitle {
+    color: #94A3B8;
 }
 
 .widgetSmUserTitle {
@@ -50,9 +76,22 @@
     border: none;
     border-radius: 10px;
     padding: 7px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.widgetSm.light .widgetSmButton {
     background-color: #eeeef7;
     color: #555;
-    cursor: pointer;
+}
+
+.widgetSm.dark .widgetSmButton {
+    background-color: #293B55;
+    color: #E2E8F0;
+}
+
+.widgetSmButton:hover {
+    opacity: 0.8;
 }
 
 .widgetSmIcon {

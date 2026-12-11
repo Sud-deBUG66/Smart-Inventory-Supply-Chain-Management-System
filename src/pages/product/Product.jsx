@@ -1,18 +1,16 @@
 import React from "react";
 import "./product.css";
-import { Link } from "react-router-dom";
 import Chart from "../../components/charts/Charts";
 import { productData } from "../../dummyData";
 import { Publish } from "@mui/icons-material";
+import { useTheme } from "@mui/material";
 
 function Product() {
+  const theme = useTheme();
   return (
-    <div className="product">
+    <div className={`product ${theme.palette.mode}`}>
       <div className="productTitleContainer">
         <h1 className="productTitle">Product</h1>
-        <Link to="/newproduct">
-          <button className="productAddButton">Create</button>
-        </Link>
       </div>
       <div className="productTop">
         <div className="productTopLeft">

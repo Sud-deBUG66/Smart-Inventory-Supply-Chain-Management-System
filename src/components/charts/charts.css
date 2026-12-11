@@ -1,10 +1,28 @@
 .chart {
     margin: 20px;
     padding: 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.chart.light {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #E2E8F0;
     -webkit-box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
     box-shadow: 0px 0px 15px -10px rgba(0, 0, 0, 0.75);
 }
 
+.chart.dark {
+    background-color: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+    -webkit-box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
+    box-shadow: 0px 0px 20px -8px rgba(0, 0, 0, 0.85);
+}
+
 .chartTitle {
     margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
 }

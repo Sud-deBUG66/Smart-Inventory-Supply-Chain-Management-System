@@ -1,52 +1,55 @@
 .productList {
     flex: 4;
+    padding: 25px;
+    min-width: 0;
+    color: inherit;
 }
 
-.productListItem {
+.productListHeader {
     display: flex;
     align-items: center;
-    height: 100%;
-    gap: 5px;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.productListHeader h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.productListProduct {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .productListImg {
-    width: 32px;
-    height: 32px;
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     object-fit: cover;
-    margin-right: 10px;
 }
 
 .productListActions {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
-    gap: 15px;
-    width: 100%;
-    height: 100%;
+    gap: 8px;
 }
 
-.productListEditLink{
-    display: flex;
-    align-items: center;
-    text-decoration: none;
+.productStatus {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.productListEdit {
-    border: none;
-    border-radius: 10px;
-    padding: 5px 10px;
-    background-color: #3bb077;
-    color: white;
-    cursor: pointer;
-    margin: 0;
+.productStatus.active {
+    color: #10B981;
+    background-color: rgba(16, 185, 129, 0.12);
 }
 
-.productListDelete {
-    color: red;
-    cursor: pointer;
-    font-size: 28px !important;
-    display: block !important;
-    flex-shrink: 0;
+.productStatus.inactive {
+    color: #EF4444;
+    background-color: rgba(239, 68, 68, 0.12);
 }
