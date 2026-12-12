@@ -1,0 +1,423 @@
+.purchaseOrders {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.purchaseOrders.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.purchaseOrders.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+.purchaseOrdersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.purchaseOrdersHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.purchaseOrdersHeader p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.createOrderButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.createOrderButton:hover {
+    background: #1D4ED8;
+}
+
+.purchaseOrderStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.purchaseOrderStatCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .purchaseOrderStatCard {
+    background: #fff;
+    border-color: #E2E8F0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dark .purchaseOrderStatCard {
+    background: #151F32;
+    border-color: #293B55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.purchaseOrderStatIcon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.purchaseOrderStatIcon svg {
+    font-size: 24px;
+}
+
+.purchaseOrderStatIcon.total {
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.purchaseOrderStatIcon.pending {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.purchaseOrderStatIcon.approved {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.purchaseOrderStatIcon.received {
+    color: #8B5CF6;
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.purchaseOrderStatCard span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.purchaseOrderStatCard h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.purchaseOrderListCard {
+    padding: 22px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .purchaseOrderListCard {
+    background: #fff;
+    border-color: #E2E8F0;
+}
+
+.dark .purchaseOrderListCard {
+    background: #151F32;
+    border-color: #293B55;
+}
+
+.purchaseOrderListHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.purchaseOrderListHeader h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.purchaseOrderListHeader p {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.purchaseOrderFilters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.purchaseOrderSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+}
+
+.purchaseOrderSearch svg {
+    font-size: 19px;
+    color: #94A3B8;
+}
+
+.purchaseOrderSearch input {
+    width: 190px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.purchaseOrderFilters select,
+.orderStatusSelect {
+    padding: 9px 11px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.purchaseOrderFilters select option,
+.orderStatusSelect option {
+    background: #151F32;
+    color: #fff;
+}
+
+.purchaseOrderTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.purchaseOrderTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.purchaseOrderTable th {
+    padding: 14px 12px;
+    color: #94A3B8;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #64748B;
+}
+
+.purchaseOrderTable td {
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.orderIdCell {
+    color: #3B82F6;
+    font-weight: 700;
+}
+
+.supplierCell {
+    font-weight: 600;
+}
+
+.orderAmount {
+    font-weight: 600;
+}
+
+.orderStatus {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.orderStatus.pending {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.orderStatus.approved {
+    color: #2563EB;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.orderStatus.received {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.orderStatus.cancelled {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.orderStatusSelect {
+    padding: 7px 8px;
+    font-size: 11px;
+}
+
+.emptyOrders {
+    text-align: center;
+    padding: 30px !important;
+    color: #94A3B8;
+}
+
+.purchaseOrderModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.purchaseOrderModal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: #fff;
+    color: #1E293B;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dark .purchaseOrderModal {
+    background: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+}
+
+.purchaseOrderModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.purchaseOrderModalHeader h2 {
+    font-size: 20px;
+}
+
+.purchaseOrderModalHeader p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.closeOrderModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+}
+
+.closeOrderModal:hover {
+    color: #EF4444;
+}
+
+
+.purchaseOrderFormItem {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.purchaseOrderFormItem label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.purchaseOrderFormItem input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    outline: none;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 13px;
+}
+
+.dark .purchaseOrderFormItem input {
+    background: #0B1120;
+    border-color: #334155;
+    color: #F8FAFC;
+    color-scheme: dark;
+}
+
+.purchaseOrderFormItem input:focus {
+    border-color: #3B82F6;
+}
+
+.purchaseOrderFormGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+
+.purchaseOrderModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancelOrderButton,
+.saveOrderButton {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancelOrderButton {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.saveOrderButton {
+    background: #2563EB;
+    color: #fff;
+}
+
+.saveOrderButton:hover {
+    background: #1D4ED8;
+}

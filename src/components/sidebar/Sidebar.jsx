@@ -77,7 +77,7 @@ function Sidebar() {
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">BUSINESS MANAGEMENT</h3>
           <ul className="sidebarList">
-            <Link to="/categories" className="link">
+            <Link to="/purchaseOrders" className="link">
               <li className="sidebarListItem">
                 <ShoppingCart className="sidebarIcon" />
                 Purchase Orders

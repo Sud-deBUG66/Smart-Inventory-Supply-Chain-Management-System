@@ -334,3 +334,57 @@ export const stockMovementsData = [
         date: "09 Dec 2026",
     },
 ];
+
+
+export const purchaseOrdersData = [
+    {
+        id: 1,
+        orderId: "PO-001",
+        supplier: "Tech World",
+        orderDate: "12 Dec 2026",
+        expectedDate: "18 Dec 2026",
+        items: 5,
+        total: 45000,
+        status: "Pending",
+    },
+    {
+        id: 2,
+        orderId: "PO-002",
+        supplier: "Global Electronics",
+        orderDate: "10 Dec 2026",
+        expectedDate: "15 Dec 2026",
+        items: 8,
+        total: 72000,
+        status: "Approved",
+    },
+    {
+        id: 3,
+        orderId: "PO-003",
+        supplier: "Office Supplies Co.",
+        orderDate: "08 Dec 2026",
+        expectedDate: "12 Dec 2026",
+        items: 4,
+        total: 12500,
+        status: "Received",
+    },
+    {
+        id: 4,
+        orderId: "PO-004",
+        supplier: "Furniture Hub",
+        orderDate: "07 Dec 2026",
+        expectedDate: "14 Dec 2026",
+        items: 3,
+        total: 28000,
+        status: "Cancelled",
+    },
+    {
+        id: 5,
+        orderId: "PO-005",
+        supplier: "Tech World",
+        orderDate: "06 Dec 2026",
+        expectedDate: "16 Dec 2026",
+        items: 6,
+        total: 56000,
+        status: "Pending",
+    },
+];
