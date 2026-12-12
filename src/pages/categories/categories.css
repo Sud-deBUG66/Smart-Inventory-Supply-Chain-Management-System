@@ -1,0 +1,272 @@
+.categories {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.categoriesHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.categoriesTitle {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.categoriesSubtitle {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.categories.light {
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+
+.categories.dark {
+    background-color: #0B1120;
+    color: #F8FAFC;
+}
+
+.categories.light .categoriesSubtitle {
+    color: #64748B;
+}
+
+.categories.dark .categoriesSubtitle {
+    color: #94A3B8;
+}
+
+.categoryCount {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563EB;
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.categoryContent {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.categoryFormCard,
+.categoryListCard {
+    padding: 25px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.categories.light .categoryFormCard,
+.categories.light .categoryListCard {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.categories.dark .categoryFormCard,
+.categories.dark .categoryListCard {
+    background-color: #151F32;
+    border: 1px solid #293B55;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.categoryFormCard h3,
+.categoryListHeader h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.categoryFormCard form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.categoryFormItem {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.categoryFormItem label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.categories.light .categoryFormItem label {
+    color: #475569;
+}
+
+.categories.dark .categoryFormItem label {
+    color: #CBD5E1;
+}
+
+.categoryFormItem input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.categories.light .categoryFormItem input {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border-color: #CBD5E1;
+}
+
+.categories.dark .categoryFormItem input {
+    background-color: #0B1120;
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+.categoryFormItem input::placeholder {
+    color: #94A3B8;
+}
+
+.categoryFormItem input:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
+}
+
+.addCategoryButton {
+    height: 42px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563EB;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.addCategoryButton:hover {
+    background-color: #1D4ED8;
+}
+
+.categoryListHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.categoryListHeader h3 {
+    margin-bottom: 0;
+}
+
+.categoryListHeader span {
+    font-size: 13px;
+    color: #64748B;
+}
+
+.categoryTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.categoryTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.categoryTable th,
+.categoryTable td {
+    padding: 15px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid;
+}
+
+.categoryTable th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.categories.light .categoryTable th,
+.categories.light .categoryTable td {
+    border-color: #E2E8F0;
+}
+
+.categories.dark .categoryTable th,
+.categories.dark .categoryTable td {
+    border-color: #293B55;
+}
+
+.categories.light .categoryTable th {
+    color: #64748B;
+    background-color: #F8FAFC;
+}
+
+.categories.dark .categoryTable th {
+    color: #94A3B8;
+    background-color: #101A2B;
+}
+
+.categories.light .categoryTable td {
+    color: #334155;
+}
+
+.categories.dark .categoryTable td {
+    color: #CBD5E1;
+}
+
+.categoryNameCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.categoryNameCell svg {
+    color: #3B82F6;
+    font-size: 19px;
+}
+
+.deleteCategoryButton {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #EF4444;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.deleteCategoryButton:hover {
+    background-color: #EF4444;
+    color: #FFFFFF;
+}
+
+.emptyCategory {
+    text-align: center;
+    padding: 25px !important;
+}

@@ -1,18 +1,17 @@
 import React from "react";
 import "./sidebar.css";
 import {
-  LineStyle,
-  Timeline,
-  TrendingUp,
+  Dashboard,
+  Settings,
   PermIdentity,
   Storefront,
-  AttachMoney,
-  BarChart,
-  MailOutlined,
-  DynamicFeed,
-  ForumOutlined,
-  WorkOutlineOutlined,
-  ReportOutlined,
+  Category,
+  MultipleStop,
+  Wysiwyg,
+  ShoppingCart,
+  ReceiptLong,
+  AirportShuttle,
+  ShowChart,
 } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 import { useTheme } from "@mui/material";
@@ -34,27 +33,85 @@ function Sidebar() {
     >
       <div className="sidebarWrapper">
         <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Dashboard</h3>
+          <h3 className="sidebarTitle">MAIN</h3>
           <ul className="sidebarList">
             <Link to="/" className="link">
               <li className="sidebarListItem active">
-                <LineStyle className="sidebarIcon" />
-                Home
+                <Dashboard className="sidebarIcon" />
+                Dashboard
               </li>
             </Link>
-            <li className="sidebarListItem">
-              <Timeline className="sidebarIcon" />
-              Analytics
-            </li>
-            <li className="sidebarListItem">
-              <TrendingUp className="sidebarIcon" />
-              Sales
-            </li>
           </ul>
         </div>
 
         <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Quick Menu</h3>
+          <h3 className="sidebarTitle">INVENTORY MANAGEMENT</h3>
+          <ul className="sidebarList">
+            <Link to="/products" className="link">
+              <li className="sidebarListItem">
+                <Storefront className="sidebarIcon" />
+                Products
+              </li>
+            </Link>
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <Category className="sidebarIcon" />
+                Categories
+              </li>
+            </Link>
+            <Link to="/stock" className="link">
+              <li className="sidebarListItem">
+                <Wysiwyg className="sidebarIcon" />
+                Stock Management
+              </li>
+            </Link>
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <MultipleStop className="sidebarIcon" />
+                Stock Movements
+              </li>
+            </Link>
+          </ul>
+        </div>
+
+        <div className="sidebarMenu">
+          <h3 className="sidebarTitle">BUSINESS MANAGEMENT</h3>
+          <ul className="sidebarList">
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <ShoppingCart className="sidebarIcon" />
+                Purchase Orders
+              </li>
+            </Link>
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <ReceiptLong className="sidebarIcon" />
+                Sales & Orders
+              </li>
+            </Link>
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <AirportShuttle className="sidebarIcon" />
+                Suppliers
+              </li>
+            </Link>
+          </ul>
+        </div>
+
+        <div className="sidebarMenu">
+          <h3 className="sidebarTitle">ANALYTICS</h3>
+          <ul className="sidebarList">
+            <Link to="/categories" className="link">
+              <li className="sidebarListItem">
+                <ShowChart className="sidebarIcon" />
+                Reports & Analytics
+              </li>
+            </Link>
+          </ul>
+        </div>
+
+        <div className="sidebarMenu">
+          <h3 className="sidebarTitle">ADMINISTRATION</h3>
           <ul className="sidebarList">
             <Link to="/users" className="link">
               <li className="sidebarListItem">
@@ -62,56 +119,12 @@ function Sidebar() {
                 Users
               </li>
             </Link>
-            <Link to="/products" className="link">
+            <Link to="/categories" className="link">
               <li className="sidebarListItem">
-                <Storefront className="sidebarIcon" />
-                Products
+                <Settings className="sidebarIcon" />
+                Settings
               </li>
             </Link>
-            <li className="sidebarListItem">
-              <AttachMoney className="sidebarIcon" />
-              Transactions
-            </li>
-            <li className="sidebarListItem">
-              <BarChart className="sidebarIcon" />
-              Reports
-            </li>
-          </ul>
-        </div>
-
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Notifications</h3>
-          <ul className="sidebarList">
-            <li className="sidebarListItem">
-              <MailOutlined className="sidebarIcon" />
-              Mail
-            </li>
-            <li className="sidebarListItem">
-              <DynamicFeed className="sidebarIcon" />
-              Feedback
-            </li>
-            <li className="sidebarListItem">
-              <ForumOutlined className="sidebarIcon" />
-              Messages
-            </li>
-          </ul>
-        </div>
-
-        <div className="sidebarMenu">
-          <h3 className="sidebarTitle">Staff</h3>
-          <ul className="sidebarList">
-            <li className="sidebarListItem">
-              <WorkOutlineOutlined className="sidebarIcon" />
-              Manage
-            </li>
-            <li className="sidebarListItem">
-              <Timeline className="sidebarIcon" />
-              Analytics
-            </li>
-            <li className="sidebarListItem">
-              <ReportOutlined className="sidebarIcon" />
-              Reports
-            </li>
           </ul>
         </div>
       </div>

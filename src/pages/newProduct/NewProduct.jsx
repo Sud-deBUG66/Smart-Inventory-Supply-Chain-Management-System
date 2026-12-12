@@ -1,9 +1,12 @@
 import React from "react";
 import "./newProduct.css";
+import { useTheme } from "@mui/material";
 
 function NewProduct() {
+  const theme = useTheme();
+
   return (
-    <div className="newProduct">
+    <div className={`newProduct ${theme.palette.mode}`}>
       <h1 className="addProductTitle">New Product</h1>
       <form className="addProductForm">
         <div className="addProductItem">
@@ -25,7 +28,7 @@ function NewProduct() {
             <option value="no">No</option>
           </select>
         </div>
-        <button className="addProductButton">Create</button>
+        <button className="addProductButton">Create Product</button>
       </form>
     </div>
   );

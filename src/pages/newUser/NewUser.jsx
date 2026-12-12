@@ -1,9 +1,12 @@
 import React from "react";
 import "./newUser.css";
+import { useTheme } from "@mui/material";
 
 function NewUser() {
+  const theme = useTheme();
+
   return (
-    <div className="newUser">
+    <div className={`newUser ${theme.palette.mode}`}>
       <h1 className="newUserTitle">New User</h1>
       <form className="newUserForm">
         <div className="newUserItem">
@@ -49,7 +52,7 @@ function NewUser() {
           </select>
         </div>
         <div className="newUserButtonContainer">
-          <button className="newUserButton">Create</button>
+          <button className="newUserButton">Create User</button>
         </div>
       </form>
     </div>

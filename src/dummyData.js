@@ -204,3 +204,26 @@ export const productRows = [
         price: "$120.00",
     },
 ];
+
+export const categoriesData = [
+    {
+      id: 1,
+      name: "Electronics",
+      description: "Electronic products and accessories",
+    },
+    {
+      id: 2,
+      name: "Clothing",
+      description: "Clothes and fashion accessories",
+    },
+    {
+      id: 3,
+      name: "Food & Beverages",
+      description: "Food and beverage products",
+    },
+    {
+      id: 4,
+      name: "Furniture",
+      description: "Home and office furniture",
+    },
+  ];

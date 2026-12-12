@@ -1,39 +1,117 @@
 .newProduct {
     flex: 4;
+    min-width: 0;
+    padding: 25px;
+    min-height: calc(100vh - 60px);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.addProductTitle {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
 }
 
 .addProductForm {
-    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px 35px;
+    max-width: 850px;
+    padding: 25px;
+    border-radius: 12px;
 }
 
 .addProductItem {
-    width: 250px;
+    width: 45%;
+    min-width: 220px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
+    gap: 10px;
 }
 
-.addProductItem>label {
-    color: gray;
+.addProductItem > label {
+    font-size: 14px;
     font-weight: 600;
-    margin-bottom: 10px;
 }
 
-.addProductItem>input {
-    padding: 10px;
+.addProductItem > input,
+.addProductItem > select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    border: 1px solid;
+    transition: border-color 0.2s ease;
 }
 
-.addProductItem>select {
-    padding: 10px;
+.addProductItem > input:focus,
+.addProductItem > select:focus {
+    border-color: #3B82F6;
 }
 
 .addProductButton {
-    margin-top: 10px;
-    padding: 7px 10px;
+    width: 160px;
+    padding: 12px 18px;
+    margin-top: 5px;
     border: none;
-    border-radius: 10px;
-    background-color: darkblue;
+    border-radius: 7px;
+    background-color: #2563EB;
     color: white;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.addProductButton:hover {
+    background-color: #1D4ED8;
+}
+
+.newProduct.light {
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+
+.newProduct.light .addProductForm {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.newProduct.light .addProductItem > label {
+    color: #475569;
+}
+
+.newProduct.light .addProductItem > input,
+.newProduct.light .addProductItem > select {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border-color: #CBD5E1;
+}
+
+.newProduct.dark {
+    background-color: #0B1120;
+    color: #F8FAFC;
+}
+
+.newProduct.dark .addProductForm {
+    background-color: #151F32;
+    border: 1px solid #293B55;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+.newProduct.dark .addProductItem > label {
+    color: #CBD5E1;
+}
+
+.newProduct.dark .addProductItem > input,
+.newProduct.dark .addProductItem > select {
+    background-color: #0B1120;
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+.newProduct.dark .addProductItem > input::placeholder {
+    color: #94A3B8;
 }
