@@ -11,6 +11,7 @@ import ProductList from "./pages/productList/ProductList";
 import Product from "./pages/product/Product";
 import NewProduct from "./pages/newProduct/NewProduct";
 import Categories from "./pages/categories/Categories";
+import Stock from "./pages/stock/Stock";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useMode } from "./theme";
@@ -35,6 +36,7 @@ function App() {
               <Route path="/product/:productId" element={<Product />} />
               <Route path="/newproduct" element={<NewProduct />} />
               <Route path="/categories" element={<Categories />} />
+              <Route path="/stock" element={<Stock />} />
             </Routes>
           </div>
         </Router>

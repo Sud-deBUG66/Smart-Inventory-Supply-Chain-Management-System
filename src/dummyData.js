@@ -207,23 +207,130 @@ export const productRows = [
 
 export const categoriesData = [
     {
-      id: 1,
-      name: "Electronics",
-      description: "Electronic products and accessories",
+        id: 1,
+        name: "Electronics",
+        description: "Electronic products and accessories",
     },
     {
-      id: 2,
-      name: "Clothing",
-      description: "Clothes and fashion accessories",
+        id: 2,
+        name: "Clothing",
+        description: "Clothes and fashion accessories",
     },
     {
-      id: 3,
-      name: "Food & Beverages",
-      description: "Food and beverage products",
+        id: 3,
+        name: "Food & Beverages",
+        description: "Food and beverage products",
     },
     {
-      id: 4,
-      name: "Furniture",
-      description: "Home and office furniture",
+        id: 4,
+        name: "Furniture",
+        description: "Home and office furniture",
     },
-  ];
+];
+
+
+export const stockData = [
+    {
+        id: 1,
+        name: "Laptop",
+        sku: "PRD001",
+        category: "Electronics",
+        quantity: 25,
+        minStock: 10,
+    },
+    {
+        id: 2,
+        name: "Wireless Mouse",
+        sku: "PRD002",
+        category: "Electronics",
+        quantity: 4,
+        minStock: 10,
+    },
+    {
+        id: 3,
+        name: "Keyboard",
+        sku: "PRD003",
+        category: "Electronics",
+        quantity: 0,
+        minStock: 5,
+    },
+    {
+        id: 4,
+        name: "Office Chair",
+        sku: "PRD004",
+        category: "Furniture",
+        quantity: 18,
+        minStock: 5,
+    },
+    {
+        id: 5,
+        name: "Notebook",
+        sku: "PRD005",
+        category: "Stationery",
+        quantity: 50,
+        minStock: 15,
+    },
+    {
+        id: 6,
+        name: "Monitor",
+        sku: "PRD006",
+        category: "Electronics",
+        quantity: 8,
+        minStock: 10,
+    },
+    {
+        id: 7,
+        name: "Office Desk",
+        sku: "PRD007",
+        category: "Furniture",
+        quantity: 12,
+        minStock: 5,
+    },
+    {
+        id: 8,
+        name: "Printer",
+        sku: "PRD008",
+        category: "Electronics",
+        quantity: 3,
+        minStock: 8,
+    },
+];
+
+export const stockMovementsData = [
+    {
+        id: 1,
+        product: "Laptop",
+        sku: "PRD001",
+        type: "Stock In",
+        quantity: 10,
+        reason: "New Purchase",
+        date: "12 Dec 2026",
+    },
+    {
+        id: 2,
+        product: "Wireless Mouse",
+        sku: "PRD002",
+        type: "Stock Out",
+        quantity: 3,
+        reason: "Sales",
+        date: "11 Dec 2026",
+    },
+    {
+        id: 3,
+        product: "Keyboard",
+        sku: "PRD003",
+        type: "Stock In",
+        quantity: 20,
+        reason: "Supplier Delivery",
+        date: "10 Dec 2026",
+    },
+    {
+        id: 4,
+        product: "Office Chair",
+        sku: "PRD004",
+        type: "Stock Out",
+        quantity: 2,
+        reason: "Damaged",
+        date: "09 Dec 2026",
+    },
+];
