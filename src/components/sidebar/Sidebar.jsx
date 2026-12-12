@@ -65,7 +65,7 @@ function Sidebar() {
                 Stock Management
               </li>
             </Link>
-            <Link to="/categories" className="link">
+            <Link to="/stockMovement" className="link">
               <li className="sidebarListItem">
                 <MultipleStop className="sidebarIcon" />
                 Stock Movements

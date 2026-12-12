@@ -1,0 +1,232 @@
+.stockMovements {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.stockMovements.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.stockMovements.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+.stockMovementsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.stockMovementsHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.stockMovementsHeader p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.movementStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.movementStatCard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.light .movementStatCard {
+    background: #fff;
+    border-color: #E2E8F0;
+}
+
+.dark .movementStatCard {
+    background: #151F32;
+    border-color: #293B55;
+}
+
+.movementStatIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.movementStatIcon.in {
+    background: rgba(22, 163, 74, 0.12);
+    color: #16A34A;
+}
+
+.movementStatIcon.out {
+    background: rgba(239, 68, 68, 0.12);
+    color: #EF4444;
+}
+
+.movementStatIcon.total {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+}
+
+.movementStatCard span {
+    display: block;
+    font-size: 13px;
+    color: #94A3B8;
+    margin-bottom: 5px;
+}
+
+.movementStatCard h2 {
+    font-size: 23px;
+}
+
+.movementTableContainer {
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.light .movementTableContainer {
+    background: #fff;
+    border-color: #E2E8F0;
+}
+
+.dark .movementTableContainer {
+    background: #151F32;
+    border-color: #293B55;
+}
+
+.movementTableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.movementTableHeader h2 {
+    font-size: 19px;
+}
+
+.movementFilters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.movementSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+}
+
+.movementSearch svg {
+    font-size: 19px;
+    color: #94A3B8;
+}
+
+.movementSearch input {
+    width: 190px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.movementFilters select {
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #64748B;
+    background: transparent;
+    color: inherit;
+    outline: none;
+}
+
+.movementFilters select option {
+    background: #151F32;
+    color: #fff;
+}
+
+.movementTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.movementTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.movementTable th {
+    padding: 14px 12px;
+    font-weight: 600;
+    color: #94A3B8;
+    white-space: nowrap;
+    border-bottom: 1px solid #64748B;
+}
+
+.movementTable td {
+    padding: 15px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    white-space: nowrap;
+}
+
+.movementProduct {
+    font-weight: 600;
+}
+
+.movementBadge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.movementBadge.in {
+    background: rgba(22, 163, 74, 0.12);
+    color: #16A34A;
+}
+
+.movementBadge.out {
+    background: rgba(239, 68, 68, 0.12);
+    color: #EF4444;
+}
+
+.quantityIn {
+    color: #16A34A;
+    font-weight: 700;
+}
+
+.quantityOut {
+    color: #EF4444;
+    font-weight: 700;
+}
+
+.noMovements {
+    text-align: center;
+    padding: 30px !important;
+    color: #94A3B8;
+}
