@@ -101,7 +101,7 @@ function Sidebar() {
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">ANALYTICS</h3>
           <ul className="sidebarList">
-            <Link to="/categories" className="link">
+            <Link to="/reports" className="link">
               <li className="sidebarListItem">
                 <ShowChart className="sidebarIcon" />
                 Reports & Analytics

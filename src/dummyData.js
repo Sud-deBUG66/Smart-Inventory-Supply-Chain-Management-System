@@ -501,3 +501,158 @@ export const suppliersData = [
         status: "Active",
     },
 ];
+
+export const monthlySalesData = [
+    { month: "Jan", sales: 35000, orders: 24 },
+    { month: "Feb", sales: 42000, orders: 30 },
+    { month: "Mar", sales: 38000, orders: 27 },
+    { month: "Apr", sales: 55000, orders: 38 },
+    { month: "May", sales: 48000, orders: 34 },
+    { month: "Jun", sales: 65000, orders: 45 },
+    { month: "Jul", sales: 58000, orders: 40 },
+    { month: "Aug", sales: 72000, orders: 51 },
+    { month: "Sep", sales: 68000, orders: 47 },
+    { month: "Oct", sales: 85000, orders: 60 },
+    { month: "Nov", sales: 78000, orders: 55 },
+    { month: "Dec", sales: 95000, orders: 68 },
+];
+
+
+export const stockByCategoryData = [
+    { name: "Electronics", value: 40 },
+    { name: "Furniture", value: 25 },
+    { name: "Clothing", value: 20 },
+    { name: "Stationery", value: 15 },
+];
+
+
+export const topProductsData = [
+    {
+        id: 1,
+        name: "Laptop",
+        category: "Electronics",
+        sold: 125,
+        revenue: 625000,
+    },
+    {
+        id: 2,
+        name: "Wireless Mouse",
+        category: "Electronics",
+        sold: 110,
+        revenue: 55000,
+    },
+    {
+        id: 3,
+        name: "Office Chair",
+        category: "Furniture",
+        sold: 85,
+        revenue: 170000,
+    },
+    {
+        id: 4,
+        name: "Keyboard",
+        category: "Electronics",
+        sold: 78,
+        revenue: 78000,
+    },
+    {
+        id: 5,
+        name: "Office Desk",
+        category: "Furniture",
+        sold: 65,
+        revenue: 195000,
+    },
+];
+
+
+export const recentSalesData = [
+    {
+        id: "SO-006",
+        customer: "Ananya Rao",
+        date: "12 Dec 2026",
+        amount: 22000,
+        status: "Completed",
+    },
+    {
+        id: "SO-005",
+        customer: "Vikram Singh",
+        date: "11 Dec 2026",
+        amount: 18000,
+        status: "Processing",
+    },
+    {
+        id: "SO-004",
+        customer: "Sneha Patel",
+        date: "10 Dec 2026",
+        amount: 8500,
+        status: "Cancelled",
+    },
+    {
+        id: "SO-003",
+        customer: "Arjun Reddy",
+        date: "09 Dec 2026",
+        amount: 28000,
+        status: "Completed",
+    },
+];
+
+export const reportsStatsData = [
+    {
+        title: "Total Revenue",
+        value: "₹8,45,000",
+        change: "+12.5%",
+        positive: true,
+    },
+    {
+        title: "Total Orders",
+        value: "524",
+        change: "+8.2%",
+        positive: true,
+    },
+    {
+        title: "Total Products",
+        value: "248",
+        change: "+4.6%",
+        positive: true,
+    },
+    {
+        title: "Low Stock Items",
+        value: "18",
+        change: "-2.4%",
+        positive: true,
+    },
+];
+
+
+export const settingsData = {
+    business: {
+        businessName: "Smart Inventory Solutions",
+        email: "admin@smartinventory.com",
+        phone: "+91 9876543210",
+        address: "Bangalore, Karnataka, India",
+        taxNumber: "GSTIN29ABCDE1234F1Z5",
+    },
+
+    account: {
+        fullName: "Admin User",
+        email: "admin@smartinventory.com",
+        phone: "+91 9876543210",
+        role: "Administrator",
+    },
+
+    preferences: {
+        currency: "INR",
+        lowStockThreshold: 10,
+        dateFormat: "DD/MM/YYYY",
+        language: "English",
+    },
+
+    notifications: {
+        lowStock: true,
+        outOfStock: true,
+        newOrders: true,
+        purchaseOrders: false,
+        expiryAlerts: true,
+        emailNotifications: true,
+    },
+};

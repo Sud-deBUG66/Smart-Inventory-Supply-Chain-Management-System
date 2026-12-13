@@ -1,0 +1,274 @@
+.reports {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.reports.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.reports.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+
+.reportsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reportsHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.reportsHeader p {
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.reportPeriod {
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reports.light .reportPeriod {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.reports.dark .reportPeriod {
+    background: #1E293B;
+    color: #CBD5E1;
+}
+
+
+.reportStats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.reportStatCard {
+    padding: 18px;
+    border-radius: 10px;
+    min-width: 0;
+    border: 1px solid transparent;
+}
+
+.reports.light .reportStatCard,
+.reports.light .reportCard {
+    background: #FFFFFF;
+    border-color: #E2E8F0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.reports.dark .reportStatCard,
+.reports.dark .reportCard {
+    background: #151F32;
+    border-color: #293B55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.reportStatTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.reportStatTop>span {
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.reportStatIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+}
+
+.reportStatIcon svg {
+    font-size: 21px;
+}
+
+.reportStatCard h2 {
+    font-size: 24px;
+    margin: 14px 0 10px;
+    font-weight: 700;
+}
+
+.reportChange {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.reportChange svg {
+    font-size: 15px;
+}
+
+.reportChange.positive {
+    color: #10B981;
+}
+
+.reportChange.negative {
+    color: #EF4444;
+}
+
+.reportChange small {
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+
+.reportCharts {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.reportCard {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.reportCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.reportCardHeader h3 {
+    font-size: 16px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.reportCardHeader p {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.chartBadge {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+    font-weight: 600;
+}
+
+.chartContainer,
+.pieChartContainer {
+    width: 100%;
+    height: 280px;
+}
+
+.chartLegend {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.reportTables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.reportTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reportTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.reportTable th {
+    padding: 12px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94A3B8;
+    border-bottom: 1px solid;
+}
+
+.reports.light .reportTable th,
+.reports.light .reportTable td {
+    border-color: #E2E8F0;
+}
+
+.reports.dark .reportTable th,
+.reports.dark .reportTable td {
+    border-color: #293B55;
+}
+
+.reportTable td {
+    padding: 13px 10px;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.reportTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reportProductName {
+    font-weight: 600;
+}
+
+.reports.light .reportProductName {
+    color: #1E293B;
+}
+
+.reports.dark .reportProductName {
+    color: #E2E8F0;
+}
+
+.saleStatus {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.saleStatus.completed {
+    background: rgba(16, 185, 129, 0.13);
+    color: #10B981;
+}
+
+.saleStatus.processing {
+    background: rgba(245, 158, 11, 0.13);
+    color: #F59E0B;
+}
+
+.saleStatus.cancelled {
+    background: rgba(239, 68, 68, 0.13);
+    color: #EF4444;
+}
