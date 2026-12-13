@@ -452,3 +452,52 @@ export const salesOrdersData = [
         status: "Completed",
     },
 ];
+
+
+export const suppliersData = [
+    {
+        id: 1,
+        name: "Tech World",
+        company: "Tech World Pvt Ltd",
+        email: "contact@techworld.com",
+        phone: "+91 9876543210",
+        address: "Bangalore, Karnataka",
+        status: "Active",
+    },
+    {
+        id: 2,
+        name: "Global Electronics",
+        company: "Global Electronics India",
+        email: "sales@globalelectronics.com",
+        phone: "+91 9876543211",
+        address: "Chennai, Tamil Nadu",
+        status: "Active",
+    },
+    {
+        id: 3,
+        name: "Office Supplies",
+        company: "Office Supplies Co.",
+        email: "info@officesupplies.com",
+        phone: "+91 9876543212",
+        address: "Mysore, Karnataka",
+        status: "Active",
+    },
+    {
+        id: 4,
+        name: "Furniture Hub",
+        company: "Furniture Hub India",
+        email: "support@furniturehub.com",
+        phone: "+91 9876543213",
+        address: "Hyderabad, Telangana",
+        status: "Inactive",
+    },
+    {
+        id: 5,
+        name: "Smart Devices",
+        company: "Smart Devices Solutions",
+        email: "hello@smartdevices.com",
+        phone: "+91 9876543214",
+        address: "Mumbai, Maharashtra",
+        status: "Active",
+    },
+];

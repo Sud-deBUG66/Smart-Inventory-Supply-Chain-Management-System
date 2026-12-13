@@ -1,0 +1,485 @@
+.suppliers {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.suppliers.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.suppliers.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+.suppliersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.suppliersHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.suppliersHeader p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.addSupplierButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.addSupplierButton:hover {
+    background: #1D4ED8;
+}
+
+
+.supplierStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.supplierStatCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .supplierStatCard {
+    background: #fff;
+    border-color: #E2E8F0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dark .supplierStatCard {
+    background: #151F32;
+    border-color: #293B55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.supplierStatIcon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.supplierStatIcon svg {
+    font-size: 24px;
+}
+
+.supplierStatIcon.total {
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.supplierStatIcon.active {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.supplierStatIcon.inactive {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.supplierStatCard span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.supplierStatCard h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+.supplierListCard {
+    padding: 22px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .supplierListCard {
+    background: #fff;
+    border-color: #E2E8F0;
+}
+
+.dark .supplierListCard {
+    background: #151F32;
+    border-color: #293B55;
+}
+
+.supplierListHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.supplierListHeader h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.supplierListHeader p {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+
+.supplierFilters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.supplierSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+}
+
+.supplierSearch svg {
+    font-size: 19px;
+    color: #94A3B8;
+}
+
+.supplierSearch input {
+    width: 190px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.supplierFilters select {
+    padding: 9px 11px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.supplierFilters select option {
+    background: #151F32;
+    color: #fff;
+}
+
+.supplierTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.supplierTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.supplierTable th {
+    padding: 14px 12px;
+    color: #94A3B8;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #64748B;
+}
+
+.supplierTable td {
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    white-space: nowrap;
+}
+
+.supplierNameCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.supplierAvatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.supplierContact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.supplierContact span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+.supplierContact svg,
+.supplierAddress svg {
+    font-size: 15px;
+    color: #64748B;
+}
+
+.supplierAddress {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+
+.supplierStatus {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.supplierStatus.active {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.supplierStatus.inactive {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.supplierActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.editSupplierButton,
+.deleteSupplierButton {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.editSupplierButton {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+}
+
+.editSupplierButton:hover {
+    background: #2563EB;
+    color: #fff;
+}
+
+.deleteSupplierButton {
+    background: rgba(239, 68, 68, 0.12);
+    color: #EF4444;
+}
+
+.deleteSupplierButton:hover {
+    background: #EF4444;
+    color: #fff;
+}
+
+.emptySuppliers {
+    text-align: center;
+    padding: 30px !important;
+    color: #94A3B8;
+}
+
+.supplierModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.supplierModal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: #fff;
+    color: #1E293B;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dark .supplierModal {
+    background: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+}
+
+.supplierModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.supplierModalHeader h2 {
+    font-size: 20px;
+}
+
+.supplierModalHeader p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.closeSupplierModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+}
+
+.closeSupplierModal:hover {
+    color: #EF4444;
+}
+
+.supplierFormGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.supplierFormItem {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.supplierFormItem label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.supplierFormItem input,
+.supplierFormItem select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    outline: none;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 13px;
+}
+
+.dark .supplierFormItem input,
+.dark .supplierFormItem select {
+    background: #0B1120;
+    border-color: #334155;
+    color: #F8FAFC;
+    color-scheme: dark;
+}
+
+.supplierFormItem input:focus,
+.supplierFormItem select:focus {
+    border-color: #3B82F6;
+}
+
+.supplierFormItem select option {
+    background: #151F32;
+    color: #fff;
+}
+
+.supplierModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancelSupplierButton,
+.saveSupplierButton {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancelSupplierButton {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.saveSupplierButton {
+    background: #2563EB;
+    color: #fff;
+}
+
+.saveSupplierButton:hover {
+    background: #1D4ED8;
+}

@@ -89,7 +89,7 @@ function Sidebar() {
                 Sales & Orders
               </li>
             </Link>
-            <Link to="/categories" className="link">
+            <Link to="/suppliers" className="link">
               <li className="sidebarListItem">
                 <AirportShuttle className="sidebarIcon" />
                 Suppliers
