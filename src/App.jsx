@@ -14,6 +14,7 @@ import Categories from "./pages/categories/Categories";
 import Stock from "./pages/stock/Stock";
 import StockMovements from "./pages/stockMovement/StockMovement";
 import PurchaseOrders from "./pages/purchaseOrders/PurchaseOrders";
+import SalesOrders from "./pages/salesOrders/SalesOrders";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useMode } from "./theme";
@@ -41,6 +42,7 @@ function App() {
               <Route path="/stock" element={<Stock />} />
               <Route path="/stockMovement" element={<StockMovements />} />
               <Route path="/purchaseOrders" element={<PurchaseOrders />} />
+              <Route path="/salesOrders" element={<SalesOrders />} />
             </Routes>
           </div>
         </Router>

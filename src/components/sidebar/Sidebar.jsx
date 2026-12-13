@@ -83,7 +83,7 @@ function Sidebar() {
                 Purchase Orders
               </li>
             </Link>
-            <Link to="/categories" className="link">
+            <Link to="/salesOrders" className="link">
               <li className="sidebarListItem">
                 <ReceiptLong className="sidebarIcon" />
                 Sales & Orders

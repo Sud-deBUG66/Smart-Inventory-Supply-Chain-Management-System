@@ -1,0 +1,452 @@
+.salesOrders {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.salesOrders.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.salesOrders.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+.salesOrdersHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.salesOrdersHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.salesOrdersHeader p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #94A3B8;
+}
+
+.createSalesButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.createSalesButton:hover {
+    background: #1D4ED8;
+}
+
+.salesStats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.salesStatCard {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .salesStatCard {
+    background: #fff;
+    border-color: #E2E8F0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dark .salesStatCard {
+    background: #151F32;
+    border-color: #293B55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.salesStatIcon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.salesStatIcon svg {
+    font-size: 24px;
+}
+
+.salesStatIcon.revenue {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.salesStatIcon.orders {
+    color: #3B82F6;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.salesStatIcon.pending {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.salesStatIcon.completed {
+    color: #8B5CF6;
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.salesStatCard span {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.salesStatCard h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+.salesOrderListCard {
+    padding: 22px;
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.light .salesOrderListCard {
+    background: #fff;
+    border-color: #E2E8F0;
+}
+
+.dark .salesOrderListCard {
+    background: #151F32;
+    border-color: #293B55;
+}
+
+.salesOrderListHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.salesOrderListHeader h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.salesOrderListHeader p {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+
+.salesOrderFilters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.salesOrderSearch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+}
+
+.salesOrderSearch svg {
+    font-size: 19px;
+    color: #94A3B8;
+}
+
+.salesOrderSearch input {
+    width: 190px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+}
+
+.salesOrderFilters select,
+.salesStatusSelect {
+    padding: 9px 11px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.salesOrderFilters select option,
+.salesStatusSelect option {
+    background: #151F32;
+    color: #fff;
+}
+
+.salesOrderTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.salesOrderTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 12px;
+}
+
+.salesOrderTable th {
+    padding: 14px 12px;
+    color: #94A3B8;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 1px solid #64748B;
+}
+
+.salesOrderTable td {
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.salesOrderId {
+    color: #3B82F6;
+    font-weight: 700;
+}
+
+.salesCustomer {
+    font-weight: 600;
+}
+
+.salesAmount {
+    font-weight: 600;
+}
+
+.salesStatus {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.salesStatus.processing {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.salesStatus.shipped {
+    color: #2563EB;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.salesStatus.completed {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.salesStatus.cancelled {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.paymentSelect {
+    padding: 6px 8px;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.paymentSelect.paid {
+    color: #16A34A;
+    background: rgba(22, 163, 74, 0.12);
+}
+
+.paymentSelect.pending {
+    color: #D97706;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.paymentSelect.failed {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.emptySalesOrders {
+    text-align: center;
+    padding: 30px !important;
+    color: #94A3B8;
+}
+
+
+.salesModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.salesModal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: #fff;
+    color: #1E293B;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dark .salesModal {
+    background: #151F32;
+    color: #F8FAFC;
+    border: 1px solid #293B55;
+}
+
+.salesModalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.salesModalHeader h2 {
+    font-size: 20px;
+}
+
+.salesModalHeader p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.closeSalesModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+}
+
+.closeSalesModal:hover {
+    color: #EF4444;
+}
+
+.salesFormItem {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.salesFormItem label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.salesFormItem input,
+.salesFormItem select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    outline: none;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 13px;
+}
+
+.dark .salesFormItem input,
+.dark .salesFormItem select {
+    background: #0B1120;
+    border-color: #334155;
+    color: #F8FAFC;
+    color-scheme: dark;
+}
+
+.salesFormItem input:focus,
+.salesFormItem select:focus {
+    border-color: #3B82F6;
+}
+
+.salesFormItem select option {
+    background: #151F32;
+    color: #fff;
+}
+
+.salesFormGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.salesModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.cancelSalesButton,
+.saveSalesButton {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancelSalesButton {
+    background: #E2E8F0;
+    color: #334155;
+}
+
+.saveSalesButton {
+    background: #2563EB;
+    color: #fff;
+}
+
+.saveSalesButton:hover {
+    background: #1D4ED8;
+}
