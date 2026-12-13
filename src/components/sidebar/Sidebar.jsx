@@ -119,7 +119,7 @@ function Sidebar() {
                 Users
               </li>
             </Link>
-            <Link to="/categories" className="link">
+            <Link to="/settings" className="link">
               <li className="sidebarListItem">
                 <Settings className="sidebarIcon" />
                 Settings

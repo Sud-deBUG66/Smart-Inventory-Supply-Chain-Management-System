@@ -1,0 +1,259 @@
+.settings {
+    flex: 4;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 25px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.settings.light {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.settings.dark {
+    background: #0B1120;
+    color: #F8FAFC;
+}
+
+.settingsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.settingsHeader h1 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.settingsHeader p {
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.resetSettingsBtn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid #64748B;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.resetSettingsBtn:hover {
+    background: rgba(148, 163, 184, 0.12);
+}
+
+.settingsSection {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.settings.light .settingsSection {
+    background: #FFFFFF;
+    border-color: #E2E8F0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.settings.dark .settingsSection {
+    background: #151F32;
+    border-color: #293B55;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+.settingsSectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.settingsSectionIcon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+}
+
+.settingsSectionIcon svg {
+    font-size: 23px;
+}
+
+.settingsSectionHeader h3 {
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.settingsSectionHeader p {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.settingsFormGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.settingsField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settingsField.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.settingsField label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settingsField input,
+.settingsField select,
+.settingsField textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    transition: border 0.2s, background 0.2s;
+}
+
+.settings.light .settingsField input,
+.settings.light .settingsField select,
+.settings.light .settingsField textarea {
+    background: #F8FAFC;
+    color: #1E293B;
+    border-color: #CBD5E1;
+}
+
+.settings.dark .settingsField input,
+.settings.dark .settingsField select,
+.settings.dark .settingsField textarea {
+    background: #0B1120;
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+.settingsField input:focus,
+.settingsField select:focus,
+.settingsField textarea:focus {
+    border-color: #3B82F6;
+}
+
+.settingsField input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.settingsField textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.settingsField select option {
+    background: #FFFFFF;
+    color: #1E293B;
+}
+
+.notificationList {
+    display: flex;
+    flex-direction: column;
+}
+
+.notificationItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid;
+    cursor: pointer;
+}
+
+.settings.light .notificationItem {
+    border-color: #E2E8F0;
+}
+
+.settings.dark .notificationItem {
+    border-color: #293B55;
+}
+
+.notificationItem:last-child {
+    border-bottom: none;
+}
+
+.notificationItem strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.notificationItem p {
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.notificationItem input {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    accent-color: #3B82F6;
+    cursor: pointer;
+}
+
+
+.settingsActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.saveSettingsBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.saveSettingsBtn:hover {
+    background: #1D4ED8;
+}
+
+.saveSettingsBtn svg {
+    font-size: 18px;
+}

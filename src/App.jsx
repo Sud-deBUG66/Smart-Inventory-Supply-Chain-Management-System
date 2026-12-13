@@ -17,6 +17,7 @@ import PurchaseOrders from "./pages/purchaseOrders/PurchaseOrders";
 import SalesOrders from "./pages/salesOrders/SalesOrders";
 import Suppliers from "./pages/suppliers/Suppliers";
 import Reports from "./pages/reports/Reports";
+import Settings from "./pages/settings/Settings";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useMode } from "./theme";
@@ -47,6 +48,7 @@ function App() {
               <Route path="/salesOrders" element={<SalesOrders />} />
               <Route path="/suppliers" element={<Suppliers />} />
               <Route path="/reports" element={<Reports />} />
+              <Route path="/settings" element={<Settings />} />
             </Routes>
           </div>
         </Router>
