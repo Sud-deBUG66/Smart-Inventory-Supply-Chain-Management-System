@@ -54,6 +54,73 @@ export const getProducts = async (req, res) => {
 };
 
 
+
+export const getProductById = async (req, res) => {
+    try {
+        const productId = Number(req.params.id);
+        const businessId = Number(req.query.business_id);
+
+        if (
+            !Number.isInteger(productId) || productId <= 0 ||
+            !Number.isInteger(businessId) || businessId <= 0
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid product ID and business_id are required"
+            });
+        }
+
+        const query = `
+            SELECT
+                p.product_id,
+                p.product_name,
+                p.sku,
+                p.barcode,
+                p.description,
+                p.purchase_price,
+                p.selling_price,
+                p.unit,
+                p.image_url,
+                p.is_active,
+                c.category_id,
+                c.category_name
+            FROM products p
+            INNER JOIN categories c
+                ON p.category_id = c.category_id
+                AND p.business_id = c.business_id
+            WHERE p.product_id = $1
+            AND p.business_id = $2
+            AND p.is_active = TRUE
+        `;
+
+        const result = await pool.query(query, [
+            productId,
+            businessId
+        ]);
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            product: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Get Product Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch product"
+        });
+    }
+};
+
+
 export const createProduct = async (req, res) => {
     try {
         const {

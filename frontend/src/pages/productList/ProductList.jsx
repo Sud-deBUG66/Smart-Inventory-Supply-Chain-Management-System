@@ -1,18 +1,84 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./productList.css";
 import { DataGrid } from "@mui/x-data-grid";
 import { DeleteOutlined, EditOutlined } from "@mui/icons-material";
-import { productRows } from "../../dummyData";
 import { Link } from "react-router-dom";
 import { Box, Button, IconButton, useTheme } from "@mui/material";
+import API from "../../api/axios";
 
 function ProductList() {
   const theme = useTheme();
 
-  const [data, setData] = useState(productRows);
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const handleDelete = (id) => {
-    setData(data.filter((item) => item.id !== id));
+  // Fetch products from backend
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await API.get("/products", {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      const products =
+        response.data.data ??
+        response.data.products ??
+        response.data.rows ??
+        response.data;
+
+      if (!Array.isArray(products)) {
+        throw new Error("Unexpected products API response.");
+      }
+
+      const formattedProducts = products.map((product) => ({
+        id: product.product_id,
+        name: product.product_name,
+        img: product.image_url,
+        stock: "—",
+        status: product.is_active ? "Active" : "Inactive",
+        price: `₹${Number(product.selling_price).toFixed(2)}`,
+      }));
+
+      setData(formattedProducts);
+    } catch (err) {
+      console.error("Fetch Products Error:", err);
+      setError(
+        err.response?.data?.message || err.message || "Failed to load products."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  // Delete product
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this product?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await API.delete(`/products/${id}`, {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      setData((previousData) => previousData.filter((item) => item.id !== id));
+    } catch (err) {
+      console.error("Delete Product Error:", err);
+      alert(err.response?.data?.message || "Failed to delete product.");
+    }
   };
 
   const columns = [
@@ -20,24 +86,31 @@ function ProductList() {
     {
       field: "product",
       headerName: "Product",
-      width: 200,
-
-      renderCell: (params) => {
-        return (
-          <div className="productListProduct">
-            <img className="productListImg" src={params.row.img} alt="" />
-            {params.row.name}
-          </div>
-        );
-      },
+      width: 220,
+      renderCell: (params) => (
+        <div className="productListProduct">
+          {params.row.img ? (
+            <img
+              className="productListImg"
+              src={params.row.img}
+              alt={params.row.name}
+            />
+          ) : null}
+          {params.row.name}
+        </div>
+      ),
     },
-    { field: "stock", headerName: "Stock", flex: 1, minWidth: 180 },
+    {
+      field: "stock",
+      headerName: "Stock",
+      flex: 1,
+      minWidth: 150,
+    },
     {
       field: "status",
       headerName: "Status",
       flex: 0.8,
       minWidth: 130,
-
       renderCell: (params) => (
         <span
           className={`productStatus ${
@@ -52,7 +125,7 @@ function ProductList() {
       field: "price",
       headerName: "Price",
       flex: 1,
-      minWidth: 170,
+      minWidth: 150,
     },
     {
       field: "action",
@@ -60,33 +133,26 @@ function ProductList() {
       width: 130,
       sortable: false,
       filterable: false,
+      renderCell: (params) => (
+        <Box className="productListActions">
+          <IconButton
+            component={Link}
+            to={`/product/${params.row.id}`}
+            size="small"
+            sx={{ color: theme.palette.primary.main }}
+          >
+            <EditOutlined fontSize="small" />
+          </IconButton>
 
-      renderCell: (params) => {
-        return (
-          <Box className="productListActions">
-            <IconButton
-              component={Link}
-              to={`/product/${params.row.id}`}
-              size="small"
-              sx={{
-                color: theme.palette.primary.main,
-              }}
-            >
-              <EditOutlined fontSize="small" />
-            </IconButton>
-
-            <IconButton
-              size="small"
-              onClick={() => handleDelete(params.row.id)}
-              sx={{
-                color: theme.palette.error.main,
-              }}
-            >
-              <DeleteOutlined fontSize="small" />
-            </IconButton>
-          </Box>
-        );
-      },
+          <IconButton
+            size="small"
+            onClick={() => handleDelete(params.row.id)}
+            sx={{ color: theme.palette.error.main }}
+          >
+            <DeleteOutlined fontSize="small" />
+          </IconButton>
+        </Box>
+      ),
     },
   ];
 
@@ -105,9 +171,12 @@ function ProductList() {
         </Button>
       </div>
 
+      {error && <p style={{ color: theme.palette.error.main }}>{error}</p>}
+
       <DataGrid
         rows={data}
         columns={columns}
+        loading={loading}
         autoHeight
         rowHeight={48}
         columnHeaderHeight={48}

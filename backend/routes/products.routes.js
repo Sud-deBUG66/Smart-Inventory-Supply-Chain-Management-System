@@ -1,6 +1,7 @@
 import express from "express";
 import {
     getProducts,
+    getProductById,
     createProduct,
     updateProduct,
     deleteProduct
@@ -8,8 +9,10 @@ import {
 
 const router = express.Router();
 
+
 // GET all products
 router.get("/", getProducts);
+router.get("/:id", getProductById);
 
 // CREATE product
 router.post("/", createProduct);
