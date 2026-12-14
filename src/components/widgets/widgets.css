@@ -1,0 +1,256 @@
+.widgetLg,
+.widgetSm {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.widgetLg.light,
+.widgetSm.light {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #E2E8F0;
+}
+
+.widgetLg.dark,
+.widgetSm.dark {
+    background-color: #151F32;
+    color: #E2E8F0;
+    border: 1px solid #293B55;
+}
+
+.widgetHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.widgetTitle {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.widgetSubtitle {
+    font-size: 12px;
+    color: #94A3B8;
+    margin: 0;
+}
+
+.widgetHeaderIcon {
+    color: #94A3B8;
+    font-size: 22px !important;
+}
+
+.widgetAlertCount {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #F59E0B;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.widgetAlertCount svg {
+    font-size: 17px;
+}
+
+
+.widgetTableWrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.widgetTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.widgetTable th {
+    padding: 12px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94A3B8;
+    border-bottom: 1px solid #334155;
+}
+
+.widgetLg.light .widgetTable th {
+    border-bottom-color: #E2E8F0;
+}
+
+.widgetTable td {
+    padding: 14px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.widgetTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.widgetProductName {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+}
+
+.widgetProductIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: #F59E0B;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.widgetProductIcon svg {
+    font-size: 17px;
+}
+
+.stockStatus {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.lowStock {
+    color: #F59E0B;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.outOfStock {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+.widgetEmpty {
+    padding: 25px !important;
+    text-align: center;
+    color: #94A3B8;
+}
+
+.widgetEmpty svg {
+    vertical-align: middle;
+    margin-right: 7px;
+}
+
+.recentActivityList {
+    display: flex;
+    flex-direction: column;
+}
+
+.activityItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.activityItem:last-child {
+    border-bottom: none;
+}
+
+.activityIcon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+}
+
+.activityIcon svg {
+    font-size: 18px;
+}
+
+.stockInIcon {
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.stockOutIcon {
+    color: #F59E0B;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.activityDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.activityTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.activityTop h4 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activityDetails p {
+    margin: 5px 0;
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.activityQuantity {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.quantityIn {
+    color: #10B981;
+}
+
+.quantityOut {
+    color: #F59E0B;
+}
+
+.activityBottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    font-size: 10px;
+    color: #94A3B8;
+}
+
+.widgetFooter {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+    font-size: 11px;
+    color: #94A3B8;
+}
+
+.widgetFooter span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.widgetFooter svg {
+    font-size: 15px;
+}

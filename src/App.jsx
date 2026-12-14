@@ -23,10 +23,13 @@ import SalesOrders from "./pages/salesOrders/SalesOrders";
 import Suppliers from "./pages/suppliers/Suppliers";
 import Reports from "./pages/reports/Reports";
 import Settings from "./pages/settings/Settings";
+import Login from "./pages/auth/Login";
+import Signup from "./pages/auth/Signup";
+import Profile from "./pages/profile/Profile";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
-import { useMode } from "./theme";
-import { ColorModeContext } from "./theme";
+import { useMode } from "./theme/theme";
+import { ColorModeContext } from "./theme/theme";
 
 function RefreshRedirect() {
   const navigate = useNavigate();
@@ -66,6 +69,9 @@ function App() {
             <Sidebar />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+              <Route path="/profile" element={<Profile />} />
               <Route path="/users" element={<UserList />} />
               <Route path="/user/:userId" element={<User />} />
               <Route path="/newUser" element={<NewUser />} />

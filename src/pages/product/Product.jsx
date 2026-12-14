@@ -1,7 +1,7 @@
 import React from "react";
 import "./product.css";
 import Chart from "../../components/charts/Charts";
-import { productData } from "../../dummyData";
+import { userData } from "../../dummyData";
 import { Publish } from "@mui/icons-material";
 import { useTheme } from "@mui/material";
 
@@ -14,7 +14,7 @@ function Product() {
       </div>
       <div className="productTop">
         <div className="productTopLeft">
-          <Chart data={productData} dataKey="Sales" title="Sales Performance" />
+          <Chart data={userData} dataKey="Sales" title="Sales Performance" />
         </div>
         <div className="productTopRight">
           <div className="productInfoTop">

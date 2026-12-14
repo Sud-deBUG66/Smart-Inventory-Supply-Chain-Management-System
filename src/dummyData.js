@@ -13,12 +13,6 @@ export const userData = [
     { month: "Dec", sales: 1000, revenue: 850 },
 ];
 
-export const productData = [
-    { month: "Jan", sales: 400, revenue: 240 },
-    { month: "Feb", sales: 300, revenue: 139 },
-    { month: "Mar", sales: 500, revenue: 380 },
-];
-
 export const userRows = [
     {
         id: 1,

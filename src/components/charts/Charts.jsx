@@ -39,9 +39,6 @@ function Charts({ title, data, grid }) {
               borderRadius: "8px",
               color: theme.palette.text.primary,
             }}
-            labelStyle={{
-              color: theme.palette.text.primary,
-            }}
           />
 
           <Line
