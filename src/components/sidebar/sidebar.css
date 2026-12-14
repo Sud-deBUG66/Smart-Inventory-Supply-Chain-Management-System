@@ -6,48 +6,53 @@
     top: 50px;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
-  
+
 .sidebarWrapper {
     padding: 20px;
 }
-  
+
 .sidebarMenu {
     margin-bottom: 10px;
 }
-  
+
 .sidebarTitle {
     font-size: 13px;
     font-weight: 600;
     color: #9e9e9e;
 }
-  
+
 .sidebarList {
     list-style: none;
     padding: 5px;
     margin: 0;
 }
-  
+
 .sidebarListItem {
-    padding: 6px;
+    padding: 8px;
     cursor: pointer;
     margin-bottom: 5px;
     display: flex;
     align-items: center;
     border-radius: 8px;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
-  
-.sidebarListItem.active,
+
 .sidebarListItem:hover {
     background-color: var(--sidebar-hover);
 }
-  
-.sidebarIcon{
+
+.sidebarListItem.active {
+    background-color: var(--sidebar-active);
+    font-weight: 500;
+}
+
+.sidebarIcon {
     margin-right: 5px;
     font-size: 20px !important;
 }
 
-.link{
+.link {
     text-decoration: none;
     color: inherit;
+    display: block;
 }

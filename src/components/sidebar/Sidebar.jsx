@@ -13,11 +13,14 @@ import {
   AirportShuttle,
   ShowChart,
 } from "@mui/icons-material";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useTheme } from "@mui/material";
 
 function Sidebar() {
   const theme = useTheme();
+
+  const getLinkClass = ({ isActive }) =>
+    `sidebarListItem ${isActive ? "active" : ""}`;
 
   return (
     <div
@@ -29,102 +32,137 @@ function Sidebar() {
           theme.palette.mode === "dark"
             ? "rgba(255,255,255,0.08)"
             : "rgba(0,0,0,0.06)",
+        "--sidebar-active":
+          theme.palette.mode === "dark" ? "#26364D" : "#EEEEEE",
       }}
     >
       <div className="sidebarWrapper">
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">MAIN</h3>
+
           <ul className="sidebarList">
-            <Link to="/" className="link">
-              <li className="sidebarListItem active">
-                <Dashboard className="sidebarIcon" />
-                Dashboard
-              </li>
-            </Link>
+            <NavLink to="/" end className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <Dashboard className="sidebarIcon" />
+                  Dashboard
+                </li>
+              )}
+            </NavLink>
           </ul>
         </div>
 
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">INVENTORY MANAGEMENT</h3>
+
           <ul className="sidebarList">
-            <Link to="/products" className="link">
-              <li className="sidebarListItem">
-                <Storefront className="sidebarIcon" />
-                Products
-              </li>
-            </Link>
-            <Link to="/categories" className="link">
-              <li className="sidebarListItem">
-                <Category className="sidebarIcon" />
-                Categories
-              </li>
-            </Link>
-            <Link to="/stock" className="link">
-              <li className="sidebarListItem">
-                <Wysiwyg className="sidebarIcon" />
-                Stock Management
-              </li>
-            </Link>
-            <Link to="/stockMovement" className="link">
-              <li className="sidebarListItem">
-                <MultipleStop className="sidebarIcon" />
-                Stock Movements
-              </li>
-            </Link>
+            <NavLink to="/products" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <Storefront className="sidebarIcon" />
+                  Products
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/categories" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <Category className="sidebarIcon" />
+                  Categories
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/stock" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <Wysiwyg className="sidebarIcon" />
+                  Stock Management
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/stockMovement" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <MultipleStop className="sidebarIcon" />
+                  Stock Movements
+                </li>
+              )}
+            </NavLink>
           </ul>
         </div>
 
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">BUSINESS MANAGEMENT</h3>
+
           <ul className="sidebarList">
-            <Link to="/purchaseOrders" className="link">
-              <li className="sidebarListItem">
-                <ShoppingCart className="sidebarIcon" />
-                Purchase Orders
-              </li>
-            </Link>
-            <Link to="/salesOrders" className="link">
-              <li className="sidebarListItem">
-                <ReceiptLong className="sidebarIcon" />
-                Sales & Orders
-              </li>
-            </Link>
-            <Link to="/suppliers" className="link">
-              <li className="sidebarListItem">
-                <AirportShuttle className="sidebarIcon" />
-                Suppliers
-              </li>
-            </Link>
+            <NavLink to="/purchaseOrders" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <ShoppingCart className="sidebarIcon" />
+                  Purchase Orders
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/salesOrders" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <ReceiptLong className="sidebarIcon" />
+                  Sales & Orders
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/suppliers" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <AirportShuttle className="sidebarIcon" />
+                  Suppliers
+                </li>
+              )}
+            </NavLink>
           </ul>
         </div>
 
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">ANALYTICS</h3>
+
           <ul className="sidebarList">
-            <Link to="/reports" className="link">
-              <li className="sidebarListItem">
-                <ShowChart className="sidebarIcon" />
-                Reports & Analytics
-              </li>
-            </Link>
+            <NavLink to="/reports" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <ShowChart className="sidebarIcon" />
+                  Reports & Analytics
+                </li>
+              )}
+            </NavLink>
           </ul>
         </div>
 
         <div className="sidebarMenu">
           <h3 className="sidebarTitle">ADMINISTRATION</h3>
+
           <ul className="sidebarList">
-            <Link to="/users" className="link">
-              <li className="sidebarListItem">
-                <PermIdentity className="sidebarIcon" />
-                Users
-              </li>
-            </Link>
-            <Link to="/settings" className="link">
-              <li className="sidebarListItem">
-                <Settings className="sidebarIcon" />
-                Settings
-              </li>
-            </Link>
+            <NavLink to="/users" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <PermIdentity className="sidebarIcon" />
+                  Users
+                </li>
+              )}
+            </NavLink>
+
+            <NavLink to="/settings" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <Settings className="sidebarIcon" />
+                  Settings
+                </li>
+              )}
+            </NavLink>
           </ul>
         </div>
       </div>

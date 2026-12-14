@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Topbar from "./components/topbar/Topbar";
 import Sidebar from "./components/sidebar/Sidebar";
 import Home from "./pages/home/Home";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
 import "./app.css";
 import UserList from "./pages/userList/UserList";
 import User from "./pages/user/User";
@@ -23,6 +28,31 @@ import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useMode } from "./theme";
 import { ColorModeContext } from "./theme";
 
+function RefreshRedirect() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const isRefresh = sessionStorage.getItem("app-refresh");
+
+    if (isRefresh === "yes") {
+      sessionStorage.removeItem("app-refresh");
+      navigate("/", { replace: true });
+    }
+
+    const handleBeforeUnload = () => {
+      sessionStorage.setItem("app-refresh", "yes");
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, [navigate]);
+
+  return null;
+}
+
 function App() {
   const [theme, colorMode] = useMode();
   return (
@@ -30,6 +60,7 @@ function App() {
       <ThemeProvider theme={theme}>
         <CssBaseline />
         <Router>
+          <RefreshRedirect />
           <Topbar />
           <div className="container">
             <Sidebar />
