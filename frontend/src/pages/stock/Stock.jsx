@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./stock.css";
 import { useTheme } from "@mui/material";
 import {
@@ -10,14 +10,14 @@ import {
   ErrorOutlineOutlined,
   Close,
 } from "@mui/icons-material";
-import { stockData, stockMovementsData } from "../../dummyData";
+import API from "../../api/axios";
 
 function Stock() {
   const theme = useTheme();
 
-  const [products, setProducts] = useState(stockData);
-
-  const [movements, setMovements] = useState(stockMovementsData);
+  const [products, setProducts] = useState([]);
+  const [movements, setMovements] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState("");
   const [selectedProduct, setSelectedProduct] = useState("");
@@ -25,6 +25,36 @@ function Stock() {
   const [movementType, setMovementType] = useState("in");
   const [reason, setReason] = useState("Purchase");
   const [showModal, setShowModal] = useState(false);
+
+  const fetchStocks = async () => {
+    try {
+      const response = await API.get("/stocks", {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      const formattedProducts = response.data.stocks.map((product) => ({
+        id: Number(product.product_id),
+        name: product.product_name,
+        sku: product.sku,
+        category: product.category_name || "—",
+        quantity: Number(product.quantity),
+        minStock: Number(product.min_stock_level),
+      }));
+
+      setProducts(formattedProducts);
+    } catch (error) {
+      console.error("Fetch Stock Error:", error);
+      alert(error.response?.data?.message || "Failed to fetch stock data.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchStocks();
+  }, []);
 
   const totalItems = products.reduce((sum, p) => sum + p.quantity, 0);
   const lowStock = products.filter(
@@ -52,13 +82,12 @@ function Stock() {
     setShowModal(true);
   };
 
-  const handleStockUpdate = (e) => {
+  const handleStockUpdate = async (e) => {
     e.preventDefault();
 
     const amount = Number(quantity);
-    const product = products.find(
-      (p) => p.id === Number(selectedProduct)
-    );
+
+    const product = products.find((p) => p.id === Number(selectedProduct));
 
     if (!product || !Number.isInteger(amount) || amount <= 0) {
       alert("Please select a product and enter a valid quantity.");
@@ -70,37 +99,42 @@ function Stock() {
       return;
     }
 
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === product.id
-          ? {
-              ...p,
-              quantity:
-                movementType === "in"
-                  ? p.quantity + amount
-                  : p.quantity - amount,
-            }
-          : p
-      )
-    );
+    try {
+      const response = await API.post("/stocks/update", {
+        business_id: 1,
+        product_id: product.id,
+        movement_type: movementType === "in" ? "IN" : "OUT",
+        quantity: amount,
+        notes: reason,
+      });
 
-    const newMovement = {
-      id: Date.now(),
-      product: product.name,
-      type: movementType === "in" ? "Stock In" : "Stock Out",
-      quantity: amount,
-      date: new Date().toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      reason,
-    };
+      const newMovement = {
+        id: Date.now(),
+        product: product.name,
+        type: movementType === "in" ? "Stock In" : "Stock Out",
+        quantity: amount,
+        date: new Date().toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        reason,
+      };
 
-    setMovements((prev) => [newMovement, ...prev]);
-    setShowModal(false);
-    setQuantity("");
-    setSelectedProduct("");
+      setMovements((prev) => [newMovement, ...prev]);
+
+      await fetchStocks();
+
+      setShowModal(false);
+      setQuantity("");
+      setSelectedProduct("");
+
+      alert(response.data.message);
+    } catch (error) {
+      console.error("Stock Update Error:", error);
+
+      alert(error.response?.data?.message || "Failed to update stock.");
+    }
   };
 
   return (
@@ -114,17 +148,11 @@ function Stock() {
         </div>
 
         <div className="stockHeaderButtons">
-          <button
-            className="stockInButton"
-            onClick={() => openModal("in")}
-          >
+          <button className="stockInButton" onClick={() => openModal("in")}>
             <Add /> Stock In
           </button>
 
-          <button
-            className="stockOutButton"
-            onClick={() => openModal("out")}
-          >
+          <button className="stockOutButton" onClick={() => openModal("out")}>
             <Remove /> Stock Out
           </button>
         </div>
@@ -194,7 +222,13 @@ function Stock() {
             </thead>
 
             <tbody>
-              {filteredProducts.length > 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan="6" className="stockEmpty">
+                    Loading stock data...
+                  </td>
+                </tr>
+              ) : filteredProducts.length > 0 ? (
                 filteredProducts.map((product) => (
                   <tr key={product.id}>
                     <td className="stockProductName">{product.name}</td>
@@ -271,7 +305,9 @@ function Stock() {
                   <td>
                     <span
                       className={`movementBadge ${
-                        movement.type === "Stock In" ? "movementIn" : "movementOut"
+                        movement.type === "Stock In"
+                          ? "movementIn"
+                          : "movementOut"
                       }`}
                     >
                       {movement.type}
@@ -299,9 +335,7 @@ function Stock() {
         <div className="stockModalOverlay">
           <div className="stockModal">
             <div className="stockModalHeader">
-              <h3>
-                {movementType === "in" ? "Add Stock" : "Remove Stock"}
-              </h3>
+              <h3>{movementType === "in" ? "Add Stock" : "Remove Stock"}</h3>
               <button
                 type="button"
                 className="stockModalClose"

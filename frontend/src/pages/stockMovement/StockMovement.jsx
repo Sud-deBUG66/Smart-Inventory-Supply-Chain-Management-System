@@ -1,22 +1,59 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./stockMovement.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   Search,
   TrendingUp,
   TrendingDown,
   SwapVert,
 } from "@mui/icons-material";
-import { stockMovementsData } from "../../dummyData";
-
 
 function StockMovements() {
   const theme = useTheme();
 
-  const [movements] = useState(stockMovementsData);
+  const [movements, setMovements] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
+
+  useEffect(() => {
+    const fetchMovements = async () => {
+      try {
+        const response = await API.get("/stocks/movements", {
+          params: {
+            business_id: 1,
+          },
+        });
+
+        const formattedMovements = response.data.movements.map((item) => ({
+          id: item.movement_id,
+          product: item.product_name,
+          sku: item.sku,
+          type: item.movement_type === "IN" ? "Stock In" : "Stock Out",
+          quantity: Number(item.quantity),
+          reason: item.notes || "—",
+          date: new Date(item.created_at).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          }),
+        }));
+
+        setMovements(formattedMovements);
+      } catch (error) {
+        console.error("Fetch Movements Error:", error);
+        alert(
+          error.response?.data?.message || "Failed to fetch stock movements."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchMovements();
+  }, []);
 
   const filteredMovements = movements.filter((item) => {
     const matchesSearch =
@@ -114,7 +151,13 @@ function StockMovements() {
             </thead>
 
             <tbody>
-              {filteredMovements.length > 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan="6" className="noMovements">
+                    Loading movements...
+                  </td>
+                </tr>
+              ) : filteredMovements.length > 0 ? (
                 filteredMovements.map((item) => (
                   <tr key={item.id}>
                     <td className="movementProduct">{item.product}</td>

@@ -5,6 +5,7 @@ import morgan from "morgan";
 import dotenv from "dotenv";
 import pool from "./config/db.js";
 import productRoutes from "./routes/products.routes.js";
+import stockRoutes from "./routes/stock.routes.js";
 
 dotenv.config();
 
@@ -54,6 +55,7 @@ app.get("/api/health/db", async (req, res) => {
 
 // 4. Product Routes (AFTER middleware)
 app.use("/api/products", productRoutes);
+app.use("/api/stocks", stockRoutes);
 
 
 

@@ -1,8 +1,5 @@
-
 import React, { useEffect, useState } from "react";
 import "./product.css";
-import Chart from "../../components/charts/Charts";
-import { userData } from "../../dummyData";
 import { useTheme } from "@mui/material";
 import { useParams, useNavigate } from "react-router-dom";
 import API from "../../api/axios";
@@ -22,7 +19,7 @@ function Product() {
     category_id: 1,
     purchase_price: "",
     selling_price: "",
-    unit: "piece"
+    unit: "piece",
   });
 
   const [loading, setLoading] = useState(true);
@@ -36,23 +33,18 @@ function Product() {
         setLoading(true);
         setError("");
 
-        const response = await API.get(
-          `/products/${currentProductId}`,
-          {
-            params: {
-              business_id: 1
-            }
-          }
-        );
+        const response = await API.get(`/products/${currentProductId}`, {
+          params: {
+            business_id: 1,
+          },
+        });
 
         setProduct(response.data.product);
-
       } catch (err) {
         console.error("Fetch Product Error:", err);
 
         setError(
-          err.response?.data?.message ||
-          "Failed to fetch product details."
+          err.response?.data?.message || "Failed to fetch product details."
         );
       } finally {
         setLoading(false);
@@ -73,7 +65,7 @@ function Product() {
 
     setProduct((previous) => ({
       ...previous,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -94,20 +86,16 @@ function Product() {
         description: product.description,
         purchase_price: Number(product.purchase_price),
         selling_price: Number(product.selling_price),
-        unit: product.unit
+        unit: product.unit,
       });
 
       alert("Product updated successfully!");
 
       navigate("/products");
-
     } catch (err) {
       console.error("Update Product Error:", err);
 
-      setError(
-        err.response?.data?.message ||
-        "Failed to update product."
-      );
+      setError(err.response?.data?.message || "Failed to update product.");
     } finally {
       setSaving(false);
     }
@@ -121,59 +109,42 @@ function Product() {
     return (
       <div className="product">
         <h2>{error}</h2>
-        <button onClick={() => navigate("/products")}>
-          Back to Products
-        </button>
+        <button onClick={() => navigate("/products")}>Back to Products</button>
       </div>
     );
   }
 
   return (
     <div className={`product ${theme.palette.mode}`}>
-
       <div className="productTitleContainer">
         <h1 className="productTitle">Edit Product</h1>
       </div>
 
       <div className="productTop">
-
         <div className="productTopLeft">
-          <Chart
-            data={userData}
-            dataKey="Sales"
-            title="Sales Performance"
-          />
+          <h3>Sales Performance</h3>
+          <p>Sales analytics will appear here.</p>
         </div>
 
         <div className="productTopRight">
-
           <div className="productInfoTop">
-            <span className="productName">
-              {product.product_name}
-            </span>
+            <span className="productName">{product.product_name}</span>
           </div>
 
           <div className="productInfoBottom">
-
             <div className="productInfoItem">
               <span className="productInfoKey">ID:</span>
-              <span className="productInfoValue">
-                {product.product_id}
-              </span>
+              <span className="productInfoValue">{product.product_id}</span>
             </div>
 
             <div className="productInfoItem">
               <span className="productInfoKey">SKU:</span>
-              <span className="productInfoValue">
-                {product.sku}
-              </span>
+              <span className="productInfoValue">{product.sku}</span>
             </div>
 
             <div className="productInfoItem">
               <span className="productInfoKey">Category:</span>
-              <span className="productInfoValue">
-                {product.category_name}
-              </span>
+              <span className="productInfoValue">{product.category_name}</span>
             </div>
 
             <div className="productInfoItem">
@@ -182,17 +153,13 @@ function Product() {
                 {product.is_active ? "Yes" : "No"}
               </span>
             </div>
-
           </div>
         </div>
       </div>
 
       <div className="productBottom">
-
         <form className="productForm" onSubmit={handleUpdate}>
-
           <div className="productFormLeft">
-
             <label>Product Name</label>
             <input
               type="text"
@@ -271,27 +238,17 @@ function Product() {
               <option value="box">Box</option>
               <option value="bag">Bag</option>
             </select>
-
           </div>
 
           <div className="productFormRight">
-
             {error && (
-              <p style={{ color: theme.palette.error.main }}>
-                {error}
-              </p>
+              <p style={{ color: theme.palette.error.main }}>{error}</p>
             )}
 
-            <button
-              className="productButton"
-              type="submit"
-              disabled={saving}
-            >
+            <button className="productButton" type="submit" disabled={saving}>
               {saving ? "Updating..." : "Update Product"}
             </button>
-
           </div>
-
         </form>
       </div>
     </div>
