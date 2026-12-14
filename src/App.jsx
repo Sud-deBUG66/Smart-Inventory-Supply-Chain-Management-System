@@ -25,11 +25,13 @@ import Reports from "./pages/reports/Reports";
 import Settings from "./pages/settings/Settings";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
+import ForgetPassword from "./pages/auth/ForgetPassword";
 import Profile from "./pages/profile/Profile";
 
 import { CssBaseline, ThemeProvider } from "@mui/material";
 import { useMode } from "./theme/theme";
 import { ColorModeContext } from "./theme/theme";
+
 
 function RefreshRedirect() {
   const navigate = useNavigate();
@@ -71,6 +73,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/forget-password" element={<ForgetPassword />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/users" element={<UserList />} />
               <Route path="/user/:userId" element={<User />} />

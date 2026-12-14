@@ -1,0 +1,272 @@
+/* Authentication Page */
+
+.authPage {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #0B1220, #111D32, #172554);
+}
+
+/* Authentication Container */
+
+.authContainer {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+    border-radius: 16px;
+    box-sizing: border-box;
+    background: #151F32;
+    border: 1px solid #293B55;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Brand */
+
+.authBrand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.authLogo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+    color: white;
+}
+
+.authLogo svg {
+    font-size: 23px;
+}
+
+.authBrand h2 {
+    color: #F8FAFC;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Header */
+
+.authHeader {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.authHeader h1 {
+    color: #F8FAFC;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 9px;
+}
+
+.authHeader p {
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Form */
+
+.authForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.authInputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.authInputGroup label {
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.authLabelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.authLabelRow a {
+    color: #60A5FA;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+/* Input */
+
+.authInputWrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 13px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #0F172A;
+    transition: border-color 0.2s ease;
+}
+
+.authInputWrapper:focus-within {
+    border-color: #3B82F6;
+}
+
+.authInputWrapper>svg {
+    color: #94A3B8;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.authInputWrapper input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #F8FAFC;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.authInputWrapper input::placeholder {
+    color: #64748B;
+}
+
+.authPasswordToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+}
+
+.authPasswordToggle svg {
+    font-size: 19px;
+}
+
+/* Remember and Terms */
+
+.authRemember,
+.authTerms {
+    display: flex;
+    align-items: center;
+}
+
+.authRemember label,
+.authTerms label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94A3B8;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.authRemember input,
+.authTerms input {
+    accent-color: #3B82F6;
+    cursor: pointer;
+}
+
+/* Submit Button */
+
+.authSubmit {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3B82F6, #6366F1);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.authSubmit:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+
+.authFooter {
+    margin-top: 25px;
+    text-align: center;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+.authFooter a {
+    color: #60A5FA;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.authFooter a:hover,
+.authLabelRow a:hover {
+    text-decoration: underline;
+}
+
+.authBackLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.authBackLink svg {
+    font-size: 16px;
+}
+
+/* Forgot Password Icon */
+
+.authForgotIcon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(59, 130, 246, 0.13);
+    color: #60A5FA;
+}
+
+.authForgotIcon svg {
+    font-size: 28px;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 480px) {
+    .authPage {
+        padding: 15px;
+    }
+
+    .authContainer {
+        padding: 28px 20px;
+    }
+
+    .authHeader h1 {
+        font-size: 22px;
+    }
+}
