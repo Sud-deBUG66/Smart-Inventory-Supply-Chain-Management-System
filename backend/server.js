@@ -8,6 +8,7 @@ import productRoutes from "./routes/products.routes.js";
 import stockRoutes from "./routes/stock.routes.js";
 import supplierRoutes from "./routes/suppliers.routes.js";
 import purchaseOrderRoutes from "./routes/purchaseOrders.routes.js";
+import categoryRoutes from "./routes/categories.routes.js";
 
 dotenv.config();
 
@@ -60,6 +61,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/stocks", stockRoutes);
 app.use("/api/suppliers", supplierRoutes);
 app.use("/api/purchase-orders", purchaseOrderRoutes);
+app.use("/api/categories", categoryRoutes);
 
 
 

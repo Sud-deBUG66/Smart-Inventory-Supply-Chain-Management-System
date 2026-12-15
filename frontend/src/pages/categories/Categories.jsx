@@ -1,37 +1,90 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./categories.css";
 import { useTheme } from "@mui/material";
 import { Add, DeleteOutlined, CategoryOutlined } from "@mui/icons-material";
-import { categoriesData } from "../../dummyData";
+import API from "../../api/axios";
 
 function Categories() {
   const theme = useTheme();
 
-  const [categories, setCategories] = useState(categoriesData);
+  const [categories, setCategories] = useState([]);
 
   const [categoryName, setCategoryName] = useState("");
   const [description, setDescription] = useState("");
 
-  const handleAddCategory = (e) => {
+  const fetchCategories = async () => {
+    try {
+      const response = await API.get("/categories", {
+        params: { business_id: 1 },
+      });
+
+      const formattedCategories = response.data.categories.map((category) => ({
+        id: category.category_id,
+        name: category.category_name,
+        description: category.description || "No description",
+      }));
+
+      setCategories(formattedCategories);
+    } catch (error) {
+      console.error("Fetch Categories Error:", error);
+      alert("Failed to load categories.");
+    }
+  };
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const handleAddCategory = async (e) => {
     e.preventDefault();
 
     if (!categoryName.trim()) return;
 
-    const newCategory = {
-      id: Date.now(),
-      name: categoryName.trim(),
-      description: description.trim() || "No description",
-    };
+    try {
+      const categoryData = {
+        business_id: 1,
+        category_name: categoryName.trim(),
+        description: description.trim(),
+      };
 
-    setCategories([...categories, newCategory]);
-    setCategoryName("");
-    setDescription("");
+      const response = await API.post("/categories", categoryData);
+
+      alert(response.data.message);
+
+      await fetchCategories();
+
+      setCategoryName("");
+      setDescription("");
+    } catch (error) {
+      console.error("Create Category Error:", error);
+
+      alert(error.response?.data?.message || "Failed to create category.");
+    }
   };
 
-  const handleDelete = (id) => {
-    setCategories(categories.filter((category) => category.id !== id));
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this category?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      const response = await API.delete(`/categories/${id}`, {
+        params: { business_id: 1 },
+      });
+
+      alert(response.data.message);
+
+      await fetchCategories();
+    } catch (error) {
+      console.error("Delete Category Error:", error);
+
+      alert(error.response?.data?.message || "Failed to delete category.");
+    }
   };
 
+  
   return (
     <div className={`categories ${theme.palette.mode}`}>
       <div className="categoriesHeader">
