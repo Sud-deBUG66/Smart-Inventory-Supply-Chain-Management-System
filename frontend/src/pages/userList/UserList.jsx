@@ -1,18 +1,63 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./userList.css";
 import { DataGrid } from "@mui/x-data-grid";
-import { userRows } from "../../dummyData";
 import { Link } from "react-router-dom";
 import { DeleteOutlined, EditOutlined } from "@mui/icons-material";
-import { Box, Button, IconButton, useTheme } from "@mui/material";
-
+import { Box, Button, IconButton, Avatar, useTheme } from "@mui/material";
+import API from "../../api/axios";
 function UserList() {
   const theme = useTheme();
 
-  const [data, setData] = useState(userRows);
+  const [data, setData] = useState([]);
 
-  const handleDelete = (id) => {
-    setData((prev) => prev.filter((item) => item.id !== id));
+  const fetchUsers = async () => {
+    try {
+      const response = await API.get("/users", {
+        params: { business_id: 1 },
+      });
+
+      const formattedUsers = response.data.users.map((user) => ({
+        id: user.user_id,
+        username: user.full_name,
+        email: user.email,
+        status: user.is_active ? "Active" : "Inactive",
+        role: user.role_name,
+        phone: user.phone || "-",
+        address: user.address || "-",
+        gender: user.gender || "-",
+        avatar: "",
+      }));
+
+      setData(formattedUsers);
+    } catch (error) {
+      console.error("Fetch Users Error:", error);
+      alert("Failed to load users.");
+    }
+  };
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to deactivate this user?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      const response = await API.delete(`/users/${id}`, {
+        params: { business_id: 1 },
+      });
+
+      alert(response.data.message);
+
+      await fetchUsers();
+    } catch (error) {
+      console.error("Delete User Error:", error);
+      alert(error.response?.data?.message || "Failed to deactivate user.");
+    }
   };
 
   const columns = [
@@ -30,7 +75,16 @@ function UserList() {
 
       renderCell: (params) => (
         <Box className="userListUser">
-          <img className="userListImg" src={params.row.avatar} alt="User" />
+          <Avatar
+            sx={{
+              width: 32,
+              height: 32,
+              fontSize: 14,
+              bgcolor: theme.palette.primary.main,
+            }}
+          >
+            {params.row.username?.charAt(0).toUpperCase()}
+          </Avatar>
           <span>{params.row.username}</span>
         </Box>
       ),
@@ -41,6 +95,24 @@ function UserList() {
       headerName: "Email",
       flex: 1,
       minWidth: 180,
+    },
+
+    {
+      field: "phone",
+      headerName: "Phone Number",
+      width: 150,
+    },
+    
+    {
+      field: "address",
+      headerName: "Address",
+      width: 180,
+    },
+
+    {
+      field: "gender",
+      headerName: "Gender",
+      width: 110,
     },
 
     {
@@ -61,8 +133,8 @@ function UserList() {
     },
 
     {
-      field: "transaction",
-      headerName: "Transaction Volume",
+      field: "role",
+      headerName: "Role",
       flex: 1,
       minWidth: 170,
     },
