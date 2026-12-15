@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./suppliers.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   Add,
   Search,
@@ -13,12 +14,13 @@ import {
   PhoneOutlined,
   LocationOnOutlined,
 } from "@mui/icons-material";
-import { suppliersData } from "../../dummyData";
 
 function Suppliers() {
   const theme = useTheme();
 
-  const [suppliers, setSuppliers] = useState(suppliersData);
+  const [suppliers, setSuppliers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
@@ -34,6 +36,41 @@ function Suppliers() {
   };
 
   const [formData, setFormData] = useState(emptyForm);
+
+  // Fetch suppliers from PostgreSQL
+  const fetchSuppliers = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await API.get("/suppliers", {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      setSuppliers(
+        response.data.suppliers.map((supplier) => ({
+          id: supplier.supplier_id,
+          name: supplier.name,
+          company: supplier.company,
+          email: supplier.email,
+          phone: supplier.phone,
+          address: supplier.address,
+          status: supplier.status,
+        }))
+      );
+    } catch (err) {
+      console.error("Fetch Suppliers Error:", err);
+      setError(err.response?.data?.message || "Failed to fetch suppliers.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSuppliers();
+  }, []);
 
   const activeSuppliers = suppliers.filter(
     (supplier) => supplier.status === "Active"
@@ -80,37 +117,61 @@ function Suppliers() {
     setShowModal(true);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (editId !== null) {
-      setSuppliers((prev) =>
-        prev.map((supplier) =>
-          supplier.id === editId ? { ...supplier, ...formData } : supplier
-        )
-      );
-    } else {
-      const newSupplier = {
-        id: Date.now(),
-        ...formData,
+    try {
+      const supplierData = {
+        business_id: 1,
+        name: formData.name,
+        company: formData.company,
+        email: formData.email,
+        phone: formData.phone,
+        address: formData.address,
+        status: formData.status,
       };
 
-      setSuppliers((prev) => [newSupplier, ...prev]);
+      if (editId !== null) {
+        await API.put(`/suppliers/${editId}`, supplierData);
+        alert("Supplier updated successfully!");
+      } else {
+        await API.post("/suppliers", supplierData);
+        alert("Supplier added successfully!");
+      }
+
+      await fetchSuppliers();
+
+      setFormData(emptyForm);
+      setEditId(null);
+      setShowModal(false);
+    } catch (err) {
+      console.error("Save Supplier Error:", err);
+
+      alert(err.response?.data?.message || "Failed to save supplier.");
     }
-
-    setFormData(emptyForm);
-    setEditId(null);
-    setShowModal(false);
   };
-
-  const handleDelete = (id) => {
+  
+  const handleDelete = async (id) => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this supplier?"
+      "Are you sure you want to deactivate this supplier?"
     );
 
     if (!confirmed) return;
 
-    setSuppliers((prev) => prev.filter((supplier) => supplier.id !== id));
+    try {
+      await API.delete(`/suppliers/${id}`, {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      await fetchSuppliers();
+
+      alert("Supplier deactivated successfully!");
+    } catch (err) {
+      console.error("Delete Supplier Error:", err);
+      alert(err.response?.data?.message || "Failed to deactivate supplier.");
+    }
   };
 
   return (
