@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./purchaseOrders.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   Add,
   Search,
@@ -10,22 +11,88 @@ import {
   LocalShippingOutlined,
   Close,
 } from "@mui/icons-material";
-import { purchaseOrdersData } from "../../dummyData";
 
 function PurchaseOrders() {
   const theme = useTheme();
 
-  const [orders, setOrders] = useState(purchaseOrdersData);
+  const [orders, setOrders] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
 
   const [formData, setFormData] = useState({
-    supplier: "",
+    supplierId: "",
     expectedDate: "",
     items: "",
     total: "",
   });
+
+  const fetchPurchaseOrders = async () => {
+    try {
+      const response = await API.get("/purchase-orders", {
+        params: { business_id: 1 },
+      });
+
+      const formattedOrders = response.data.purchaseOrders.map((order) => ({
+        id: order.purchase_order_id,
+        orderId: order.order_number,
+        supplierId: order.supplier_id,
+        supplier: order.supplier_name,
+        orderDate: new Date(
+          `${String(order.order_date).slice(0, 10)}T00:00:00`
+        ).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        expectedDate: new Date(
+          `${String(order.expected_date).slice(0, 10)}T00:00:00`
+        ).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        items: Number(order.item_count),
+        total: Number(order.total_amount),
+        status: order.status,
+      }));
+
+      setOrders(formattedOrders);
+    } catch (error) {
+      console.error("Fetch Purchase Orders Error:", error);
+      alert("Failed to load purchase orders.");
+    }
+  };
+
+  const fetchSuppliers = async () => {
+    try {
+      const response = await API.get("/suppliers", {
+        params: { business_id: 1 },
+      });
+
+      const activeSuppliers = response.data.suppliers.filter(
+        (supplier) => supplier.status === "Active"
+      );
+
+      setSuppliers(activeSuppliers);
+    } catch (error) {
+      console.error("Fetch Suppliers Error:", error);
+    }
+  };
+
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+
+      await Promise.all([fetchPurchaseOrders(), fetchSuppliers()]);
+
+      setLoading(false);
+    };
+
+    loadData();
+  }, []);
 
   const pendingOrders = orders.filter(
     (order) => order.status === "Pending"
@@ -44,8 +111,7 @@ function PurchaseOrders() {
       order.orderId.toLowerCase().includes(search.toLowerCase()) ||
       order.supplier.toLowerCase().includes(search.toLowerCase());
 
-    const matchesFilter =
-      filter === "All" || order.status === filter;
+    const matchesFilter = filter === "All" || order.status === filter;
 
     return matchesSearch && matchesFilter;
   });
@@ -57,53 +123,59 @@ function PurchaseOrders() {
     });
   };
 
-  const handleCreateOrder = (e) => {
+  const handleCreateOrder = async (e) => {
     e.preventDefault();
 
-    const nextId =
-      orders.length > 0
-        ? Math.max(...orders.map((order) => order.id)) + 1
-        : 1;
+    try {
+      const orderData = {
+        business_id: 1,
+        supplier_id: Number(formData.supplierId),
+        expected_date: formData.expectedDate,
+        item_count: Number(formData.items),
+        total_amount: Number(formData.total),
+      };
 
-    const newOrder = {
-      id: nextId,
-      orderId: `PO-${String(nextId).padStart(3, "0")}`,
-      supplier: formData.supplier.trim(),
-      orderDate: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      expectedDate: new Date(
-        formData.expectedDate + "T00:00:00"
-      ).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      items: Number(formData.items),
-      total: Number(formData.total),
-      status: "Pending",
-    };
+      const response = await API.post("/purchase-orders", orderData);
 
-    setOrders((prev) => [newOrder, ...prev]);
+      alert(response.data.message);
 
-    setFormData({
-      supplier: "",
-      expectedDate: "",
-      items: "",
-      total: "",
-    });
+      await fetchPurchaseOrders();
 
-    setShowModal(false);
+      setFormData({
+        supplierId: "",
+        expectedDate: "",
+        items: "",
+        total: "",
+      });
+
+      setShowModal(false);
+    } catch (error) {
+      console.error("Create Purchase Order Error:", error);
+
+      alert(
+        error.response?.data?.message || "Failed to create purchase order."
+      );
+    }
   };
 
-  const handleStatusChange = (id, status) => {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === id ? { ...order, status } : order
-      )
-    );
+  const handleStatusChange = async (id, status) => {
+    try {
+      await API.put(`/purchase-orders/${id}/status`, {
+        business_id: 1,
+        status,
+      });
+
+      await fetchPurchaseOrders();
+
+      alert("Purchase order status updated successfully!");
+    } catch (error) {
+      console.error("Update Purchase Order Status Error:", error);
+
+      alert(
+        error.response?.data?.message ||
+          "Failed to update purchase order status."
+      );
+    }
   };
 
   return (
@@ -184,10 +256,7 @@ function PurchaseOrders() {
               />
             </div>
 
-            <select
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-            >
+            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
               <option value="All">All Status</option>
               <option value="Pending">Pending</option>
               <option value="Approved">Approved</option>
@@ -213,7 +282,13 @@ function PurchaseOrders() {
             </thead>
 
             <tbody>
-              {filteredOrders.length > 0 ? (
+              {loading ? (
+                <tr>
+                  <td colSpan="8" className="emptyOrders">
+                    Loading purchase orders...
+                  </td>
+                </tr>
+              ) : filteredOrders.length > 0 ? (
                 filteredOrders.map((order) => (
                   <tr key={order.id}>
                     <td className="orderIdCell">{order.orderId}</td>
@@ -287,14 +362,23 @@ function PurchaseOrders() {
             <form onSubmit={handleCreateOrder}>
               <div className="purchaseOrderFormItem">
                 <label>Supplier Name</label>
-                <input
-                  type="text"
-                  name="supplier"
-                  placeholder="Enter supplier name"
-                  value={formData.supplier}
+                <select
+                  name="supplierId"
+                  value={formData.supplierId}
                   onChange={handleChange}
                   required
-                />
+                >
+                  <option value="">Select Supplier</option>
+
+                  {suppliers.map((supplier) => (
+                    <option
+                      key={supplier.supplier_id}
+                      value={supplier.supplier_id}
+                    >
+                      {supplier.name} - {supplier.company}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="purchaseOrderFormItem">
