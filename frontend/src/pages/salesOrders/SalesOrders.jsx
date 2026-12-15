@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./salesOrders.css";
 import { useTheme } from "@mui/material";
 import {
@@ -10,12 +10,12 @@ import {
   CheckCircleOutlined,
   Close,
 } from "@mui/icons-material";
-import { salesOrdersData } from "../../dummyData";
+import API from "../../api/axios";
 
 function SalesOrders() {
   const theme = useTheme();
 
-  const [orders, setOrders] = useState(salesOrdersData);
+  const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [showModal, setShowModal] = useState(false);
@@ -26,6 +26,40 @@ function SalesOrders() {
     total: "",
     payment: "Pending",
   });
+
+  const fetchSalesOrders = async () => {
+    try {
+      const response = await API.get("/sales-orders", {
+        params: { business_id: 1 },
+      });
+
+      const formattedOrders = response.data.salesOrders.map((order) => ({
+        id: order.sales_order_id,
+        orderId: order.order_number,
+        customer: order.customer_name,
+        orderDate: new Date(
+          `${String(order.order_date).slice(0, 10)}T00:00:00`
+        ).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        items: Number(order.item_count),
+        total: Number(order.total_amount),
+        payment: order.payment_status,
+        status: order.status,
+      }));
+
+      setOrders(formattedOrders);
+    } catch (error) {
+      console.error("Fetch Sales Orders Error:", error);
+      alert("Failed to load sales orders.");
+    }
+  };
+
+  useEffect(() => {
+    fetchSalesOrders();
+  }, []);
 
   const totalSales = orders
     .filter((order) => order.payment === "Paid")
@@ -56,49 +90,73 @@ function SalesOrders() {
     });
   };
 
-  const handleCreateOrder = (e) => {
+  const handleCreateOrder = async (e) => {
     e.preventDefault();
 
-    const nextId =
-      orders.length > 0 ? Math.max(...orders.map((order) => order.id)) + 1 : 1;
+    try {
+      const orderData = {
+        business_id: 1,
+        customer_name: formData.customer.trim(),
+        item_count: Number(formData.items),
+        total_amount: Number(formData.total),
+        payment_status: formData.payment,
+      };
 
-    const newOrder = {
-      id: nextId,
-      orderId: `SO-${String(nextId).padStart(3, "0")}`,
-      customer: formData.customer.trim(),
-      orderDate: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      items: Number(formData.items),
-      total: Number(formData.total),
-      payment: formData.payment,
-      status: "Processing",
-    };
+      const response = await API.post("/sales-orders", orderData);
 
-    setOrders((prev) => [newOrder, ...prev]);
+      alert(response.data.message);
 
-    setFormData({
-      customer: "",
-      items: "",
-      total: "",
-      payment: "Pending",
-    });
+      await fetchSalesOrders();
 
-    setShowModal(false);
+      setFormData({
+        customer: "",
+        items: "",
+        total: "",
+        payment: "Pending",
+      });
+
+      setShowModal(false);
+    } catch (error) {
+      console.error("Create Sales Order Error:", error);
+
+      alert(error.response?.data?.message || "Failed to create sales order.");
+    }
   };
 
-  const handleStatusChange = (id, status) => {
-    setOrders((prev) =>
-      prev.map((order) => (order.id === id ? { ...order, status } : order))
-    );
+  const handleStatusChange = async (id, status) => {
+    try {
+      const response = await API.put(`/sales-orders/${id}/status`, {
+        business_id: 1,
+        status,
+      });
+
+      await fetchSalesOrders();
+
+      alert(response.data.message);
+    } catch (error) {
+      console.error("Update Sales Order Status Error:", error);
+
+      alert(error.response?.data?.message || "Failed to update order status.");
+    }
   };
 
-  const handlePaymentChange = (id, payment) => {
-    setOrders((prev) =>
-      prev.map((order) => (order.id === id ? { ...order, payment } : order))
-    );
+  const handlePaymentChange = async (id, payment) => {
+    try {
+      const response = await API.put(`/sales-orders/${id}/payment`, {
+        business_id: 1,
+        payment_status: payment,
+      });
+
+      await fetchSalesOrders();
+
+      alert(response.data.message);
+    } catch (error) {
+      console.error("Update Payment Status Error:", error);
+
+      alert(
+        error.response?.data?.message || "Failed to update payment status."
+      );
+    }
   };
 
   return (
