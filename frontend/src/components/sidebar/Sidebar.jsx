@@ -4,14 +4,14 @@ import {
   Dashboard,
   Settings,
   PermIdentity,
-  Storefront,
-  Category,
+  Inventory2Outlined,
+  LayersOutlined,
   MultipleStop,
   Wysiwyg,
-  ShoppingCart,
-  ReceiptLong,
-  AirportShuttle,
-  ShowChart,
+  ShoppingCartOutlined,
+  ShoppingBagOutlined,
+  LocalShippingOutlined,
+  QueryStatsOutlined,
 } from "@mui/icons-material";
 import { NavLink } from "react-router-dom";
 import { useTheme } from "@mui/material";
@@ -59,7 +59,7 @@ function Sidebar() {
             <NavLink to="/products" className="link">
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
-                  <Storefront className="sidebarIcon" />
+                  <Inventory2Outlined className="sidebarIcon" />
                   Products
                 </li>
               )}
@@ -68,7 +68,7 @@ function Sidebar() {
             <NavLink to="/categories" className="link">
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
-                  <Category className="sidebarIcon" />
+                  <LayersOutlined className="sidebarIcon" />
                   Categories
                 </li>
               )}
@@ -98,10 +98,19 @@ function Sidebar() {
           <h3 className="sidebarTitle">BUSINESS MANAGEMENT</h3>
 
           <ul className="sidebarList">
+          <NavLink to="/suppliers" className="link">
+              {({ isActive }) => (
+                <li className={getLinkClass({ isActive })}>
+                  <LocalShippingOutlined className="sidebarIcon" />
+                  Suppliers
+                </li>
+              )}
+            </NavLink>
+
             <NavLink to="/purchaseOrders" className="link">
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
-                  <ShoppingCart className="sidebarIcon" />
+                  <ShoppingCartOutlined className="sidebarIcon" />
                   Purchase Orders
                 </li>
               )}
@@ -110,20 +119,12 @@ function Sidebar() {
             <NavLink to="/salesOrders" className="link">
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
-                  <ReceiptLong className="sidebarIcon" />
+                  <ShoppingBagOutlined className="sidebarIcon" />
                   Sales & Orders
                 </li>
               )}
             </NavLink>
-
-            <NavLink to="/suppliers" className="link">
-              {({ isActive }) => (
-                <li className={getLinkClass({ isActive })}>
-                  <AirportShuttle className="sidebarIcon" />
-                  Suppliers
-                </li>
-              )}
-            </NavLink>
+            
           </ul>
         </div>
 
@@ -134,7 +135,7 @@ function Sidebar() {
             <NavLink to="/reports" className="link">
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
-                  <ShowChart className="sidebarIcon" />
+                  <QueryStatsOutlined className="sidebarIcon" />
                   Reports & Analytics
                 </li>
               )}
@@ -150,7 +151,7 @@ function Sidebar() {
               {({ isActive }) => (
                 <li className={getLinkClass({ isActive })}>
                   <PermIdentity className="sidebarIcon" />
-                  Users
+                  Users Management
                 </li>
               )}
             </NavLink>
