@@ -1,13 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./reports.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   AttachMoney,
   ShoppingCartOutlined,
   Inventory2Outlined,
   WarningAmberOutlined,
-  TrendingUp,
-  TrendingDown,
 } from "@mui/icons-material";
 import {
   ResponsiveContainer,
@@ -22,13 +21,6 @@ import {
   Cell,
   Legend,
 } from "recharts";
-import {
-  monthlySalesData,
-  stockByCategoryData,
-  topProductsData,
-  recentSalesData,
-  reportsStatsData,
-} from "../../dummyData";
 
 const categoryColors = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6"];
 
@@ -41,6 +33,113 @@ const statIcons = [
 
 function Reports() {
   const theme = useTheme();
+
+  const [reportStats, setReportStats] = useState({
+    total_revenue: 0,
+    total_orders: 0,
+    total_products: 0,
+    low_stock: 0,
+  });
+
+  const [monthlySalesData, setMonthlySalesData] = useState([]);
+  const [stockByCategoryData, setStockByCategoryData] = useState([]);
+  const [recentSalesData, setRecentSalesData] = useState([]);
+  const [topProductsData, setTopProductsData] = useState([]);
+
+  useEffect(() => {
+    const fetchRecentSales = async () => {
+      try {
+        const response = await API.get("/reports/recent-sales", {
+          params: {
+            business_id: 1,
+          },
+        });
+
+        setRecentSalesData(response.data.recentSales);
+      } catch (error) {
+        console.error("Fetch Recent Sales Error:", error);
+      }
+    };
+
+    fetchRecentSales();
+  }, []);
+
+  useEffect(() => {
+    const fetchStockByCategory = async () => {
+      try {
+        const response = await API.get("/reports/stock-by-category", {
+          params: {
+            business_id: 1,
+          },
+        });
+
+        setStockByCategoryData(
+          response.data.stockByCategory.map((item) => ({
+            ...item,
+            quantity: Number(item.quantity),
+          }))
+        );
+      } catch (error) {
+        console.error("Fetch Stock By Category Error:", error);
+      }
+    };
+
+    fetchStockByCategory();
+  }, []);
+
+  useEffect(() => {
+    const fetchMonthlySales = async () => {
+      try {
+        const response = await API.get("/reports/monthly-sales", {
+          params: {
+            business_id: 1,
+            year: 2026,
+          },
+        });
+
+        setMonthlySalesData(response.data.monthlySales);
+      } catch (error) {
+        console.error("Fetch Monthly Sales Error:", error);
+      }
+    };
+
+    fetchMonthlySales();
+  }, []);
+
+  useEffect(() => {
+    const fetchReportStats = async () => {
+      try {
+        const response = await API.get("/reports/stats", {
+          params: { business_id: 1 },
+        });
+
+        setReportStats(response.data.stats);
+      } catch (error) {
+        console.error("Fetch Report Stats Error:", error);
+      }
+    };
+
+    fetchReportStats();
+  }, []);
+
+  const reportsStatsData = [
+    {
+      title: "Total Revenue",
+      value: `₹${Number(reportStats.total_revenue).toLocaleString("en-IN")}`,
+    },
+    {
+      title: "Total Orders",
+      value: Number(reportStats.total_orders).toLocaleString("en-IN"),
+    },
+    {
+      title: "Total Products",
+      value: Number(reportStats.total_products).toLocaleString("en-IN"),
+    },
+    {
+      title: "Low Stock Products",
+      value: Number(reportStats.low_stock).toLocaleString("en-IN"),
+    },
+  ];
 
   return (
     <div className={`reports ${theme.palette.mode}`}>
@@ -62,17 +161,6 @@ function Reports() {
             </div>
 
             <h2>{item.value}</h2>
-
-            <div
-              className={`reportChange ${
-                item.positive ? "positive" : "negative"
-              }`}
-            >
-              {item.positive ? <TrendingUp /> : <TrendingDown />}
-
-              <span>{item.change}</span>
-              <small> vs last month</small>
-            </div>
           </div>
         ))}
       </div>
@@ -152,23 +240,22 @@ function Reports() {
               <PieChart>
                 <Pie
                   data={stockByCategoryData}
-                  dataKey="value"
-                  nameKey="name"
+                  dataKey="quantity"
+                  nameKey="category"
                   cx="50%"
-                  cy="45%"
-                  innerRadius={55}
-                  outerRadius={85}
-                  paddingAngle={4}
+                  cy="50%"
+                  outerRadius={80}
+                  label
                 >
                   {stockByCategoryData.map((entry, index) => (
                     <Cell
-                      key={entry.name}
+                      key={`cell-${index}`}
                       fill={categoryColors[index % categoryColors.length]}
                     />
                   ))}
                 </Pie>
 
-                <Tooltip formatter={(value) => [`${value}%`, "Share"]} />
+                <Tooltip formatter={(value) => [`${value} units`, "Stock"]} />
 
                 <Legend
                   verticalAlign="bottom"
@@ -241,18 +328,22 @@ function Reports() {
 
               <tbody>
                 {recentSalesData.map((sale) => (
-                  <tr key={sale.id}>
-                    <td>{sale.id}</td>
+                  <tr key={sale.sales_order_id}>
+                    <td>{sale.order_number}</td>
 
-                    <td className="reportProductName">{sale.customer}</td>
+                    <td className="reportProductName">{sale.customer_name}</td>
 
-                    <td>₹{sale.amount.toLocaleString("en-IN")}</td>
+                    <td>
+                      ₹{Number(sale.total_amount).toLocaleString("en-IN")}
+                    </td>
 
                     <td>
                       <span
-                        className={`saleStatus ${sale.status.toLowerCase()}`}
+                        className={`saleStatus ${(
+                          sale.status || "pending"
+                        ).toLowerCase()}`}
                       >
-                        {sale.status}
+                        {sale.status || "Pending"}
                       </span>
                     </td>
                   </tr>
