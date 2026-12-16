@@ -1,18 +1,39 @@
-import React from "react";
+
+import React, { useEffect, useState } from "react";
 import "./widgets.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   ArrowDownward,
   ArrowUpward,
   HistoryOutlined,
 } from "@mui/icons-material";
-import { stockMovementsData } from "../../dummyData";
 
 function WidgetSm() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
 
-  const recentMovements = [...stockMovementsData].slice(0, 5);
+  const [recentMovements, setRecentMovements] = useState([]);
+
+  useEffect(() => {
+    const fetchRecentMovements = async () => {
+      try {
+        const response = await API.get("/stocks/movements", {
+          params: {
+            business_id: 1,
+          },
+        });
+
+        setRecentMovements(
+          (response.data.movements || []).slice(0, 5)
+        );
+      } catch (error) {
+        console.error("Fetch Recent Stock Movements Error:", error);
+      }
+    };
+
+    fetchRecentMovements();
+  }, []);
 
   return (
     <div className={`widgetSm ${isDark ? "dark" : "light"}`}>
@@ -30,25 +51,21 @@ function WidgetSm() {
       <div className="recentActivityList">
         {recentMovements.length > 0 ? (
           recentMovements.map((movement) => {
-            const isStockIn = movement.type === "Stock In";
+            const isStockIn = movement.movement_type === "IN";
 
             return (
-              <div className="activityItem" key={movement.id}>
+              <div className="activityItem" key={movement.movement_id}>
                 <div
                   className={`activityIcon ${
                     isStockIn ? "stockInIcon" : "stockOutIcon"
                   }`}
                 >
-                  {isStockIn ? (
-                    <ArrowDownward />
-                  ) : (
-                    <ArrowUpward />
-                  )}
+                  {isStockIn ? <ArrowDownward /> : <ArrowUpward />}
                 </div>
 
                 <div className="activityDetails">
                   <div className="activityTop">
-                    <h4>{movement.product}</h4>
+                    <h4>{movement.product_name}</h4>
 
                     <span
                       className={`activityQuantity ${
@@ -60,11 +77,13 @@ function WidgetSm() {
                     </span>
                   </div>
 
-                  <p>{movement.reason}</p>
+                  <p>{movement.notes || (isStockIn ? "Stock In" : "Stock Out")}</p>
 
                   <div className="activityBottom">
                     <span>{movement.sku}</span>
-                    <span>{movement.date}</span>
+                    <span>
+                      {new Date(movement.created_at).toLocaleDateString("en-IN")}
+                    </span>
                   </div>
                 </div>
               </div>

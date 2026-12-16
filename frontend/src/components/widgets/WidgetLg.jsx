@@ -1,29 +1,43 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./widgets.css";
 import { useTheme } from "@mui/material";
+import API from "../../api/axios";
 import {
   WarningAmberOutlined,
   CheckCircleOutlined,
   ErrorOutlined,
 } from "@mui/icons-material";
-import { stockData } from "../../dummyData";
 
 function WidgetLg() {
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
 
-  const lowStockProducts = stockData
-    .filter((product) => product.quantity <= product.minStock)
-    .sort((a, b) => a.quantity - b.quantity);
+  const [lowStockProducts, setLowStockProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchLowStockProducts = async () => {
+      try {
+        const response = await API.get("/stocks/low-stock", {
+          params: {
+            business_id: 1,
+          },
+        });
+
+        setLowStockProducts(response.data.data || []);
+      } catch (error) {
+        console.error("Fetch Low Stock Products Error:", error);
+      }
+    };
+
+    fetchLowStockProducts();
+  }, []);
 
   return (
     <div className={`widgetLg ${isDark ? "dark" : "light"}`}>
       <div className="widgetHeader">
         <div>
           <h3 className="widgetTitle">Low Stock Alerts</h3>
-          <p className="widgetSubtitle">
-            Products that need restocking
-          </p>
+          <p className="widgetSubtitle">Products that need restocking</p>
         </div>
 
         <div className="widgetAlertCount">
@@ -47,16 +61,16 @@ function WidgetLg() {
           <tbody>
             {lowStockProducts.length > 0 ? (
               lowStockProducts.map((product) => {
-                const isOutOfStock = product.quantity === 0;
+                const isOutOfStock = Number(product.quantity) === 0;
 
                 return (
-                  <tr key={product.id}>
+                  <tr key={product.product_id}>
                     <td>
                       <div className="widgetProductName">
                         <span className="widgetProductIcon">
                           <WarningAmberOutlined />
                         </span>
-                        <span>{product.name}</span>
+                        <span>{product.product_name}</span>
                       </div>
                     </td>
 
@@ -66,7 +80,7 @@ function WidgetLg() {
                       <strong>{product.quantity}</strong>
                     </td>
 
-                    <td>{product.minStock}</td>
+                    <td>{product.min_stock_level}</td>
 
                     <td>
                       <span

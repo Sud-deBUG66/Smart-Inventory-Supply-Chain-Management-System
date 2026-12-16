@@ -49,6 +49,7 @@ export const getReportStats = async (req, res) => {
 };
 
 
+
 export const getMonthlySales = async (req, res) => {
     try {
         const { business_id, year } = req.query;
@@ -70,7 +71,8 @@ export const getMonthlySales = async (req, res) => {
             )
             SELECT
                 TO_CHAR(months.month_start, 'Mon') AS month,
-                COALESCE(SUM(s.total_amount), 0) AS sales
+                COALESCE(SUM(s.total_amount), 0) AS sales,
+                COUNT(s.sales_order_id) AS orders
             FROM months
             LEFT JOIN sales_orders s
                 ON s.business_id = $1
@@ -95,6 +97,8 @@ export const getMonthlySales = async (req, res) => {
         });
     }
 };
+
+
 
 export const getStockByCategory = async (req, res) => {
     try {
@@ -177,6 +181,100 @@ export const getRecentSales = async (req, res) => {
         res.status(500).json({
             success: false,
             message: "Failed to fetch recent sales"
+        });
+    }
+};
+
+
+export const getMonthlySalesOverview = async (req, res) => {
+    try {
+        const { business_id, year } = req.query;
+
+        const result = await pool.query(
+            `SELECT
+            TO_CHAR(
+              DATE_TRUNC('month', order_date),
+              'Mon'
+            ) AS month,
+            COALESCE(SUM(item_count), 0) AS sales,
+            COALESCE(SUM(total_amount), 0) AS revenue
+         FROM sales_orders
+         WHERE business_id = $1
+           AND EXTRACT(YEAR FROM order_date) = $2
+         GROUP BY DATE_TRUNC('month', order_date)
+         ORDER BY DATE_TRUNC('month', order_date)`,
+            [business_id, year]
+        );
+
+        res.status(200).json({
+            success: true,
+            data: result.rows,
+        });
+    } catch (error) {
+        console.error("Monthly sales overview error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch monthly sales overview",
+        });
+    }
+};
+
+// Get Home Dashboard Statistics
+export const getHomeDashboardStats = async (req, res) => {
+    try {
+        const { business_id } = req.query;
+
+        const result = await pool.query(
+            `SELECT
+            (
+              SELECT COUNT(*)
+              FROM products
+              WHERE business_id = $1
+                AND is_active = TRUE
+            ) AS total_products,
+  
+            (
+              SELECT COALESCE(SUM(s.quantity * p.purchase_price), 0)
+              FROM stocks s
+              JOIN products p ON s.product_id = p.product_id
+              WHERE s.business_id = $1
+            ) AS total_stock_value,
+  
+            (
+              SELECT COALESCE(SUM(quantity), 0)
+              FROM stock_movements
+              WHERE business_id = $1
+                AND movement_type = 'IN'
+                AND DATE_TRUNC('month', created_at) =
+                    DATE_TRUNC('month', CURRENT_DATE)
+                AND DATE_TRUNC('year', created_at) =
+                    DATE_TRUNC('year', CURRENT_DATE)
+            ) AS stock_in,
+  
+            (
+              SELECT COALESCE(SUM(quantity), 0)
+              FROM stock_movements
+              WHERE business_id = $1
+                AND movement_type = 'OUT'
+                AND DATE_TRUNC('month', created_at) =
+                    DATE_TRUNC('month', CURRENT_DATE)
+                AND DATE_TRUNC('year', created_at) =
+                    DATE_TRUNC('year', CURRENT_DATE)
+            ) AS stock_out`,
+            [business_id]
+        );
+
+        res.status(200).json({
+            success: true,
+            data: result.rows[0],
+        });
+    } catch (error) {
+        console.error("Home dashboard stats error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch dashboard statistics",
         });
     }
 };

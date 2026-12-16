@@ -242,3 +242,128 @@ export const getStockMovements = async (req, res) => {
         });
     }
 };
+
+
+// GET LOW STOCK PRODUCTS
+export const getLowStockProducts = async (req, res) => {
+    try {
+        const { business_id } = req.query;
+
+        if (!business_id || isNaN(Number(business_id))) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid business_id is required"
+            });
+        }
+
+        const result = await pool.query(
+            `SELECT
+                s.stock_id,
+                s.business_id,
+                s.product_id,
+                p.product_name,
+                p.sku,
+                s.quantity,
+                s.min_stock_level
+            FROM stocks s
+            JOIN products p
+                ON p.product_id = s.product_id
+            WHERE s.business_id = $1
+              AND p.is_active = TRUE
+              AND s.quantity <= s.min_stock_level
+            ORDER BY s.quantity ASC`,
+            [business_id]
+        );
+
+        res.status(200).json({
+            success: true,
+            count: result.rows.length,
+            data: result.rows
+        });
+
+    } catch (error) {
+        console.error("Get Low Stock Products Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch low stock products"
+        });
+    }
+};
+
+
+// GET MONTHLY STOCK MOVEMENT SUMMARY
+export const getMonthlyStockMovements = async (req, res) => {
+    try {
+        const { business_id, year } = req.query;
+
+        if (!business_id || isNaN(Number(business_id))) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid business_id is required"
+            });
+        }
+
+        const selectedYear = Number(year) || new Date().getFullYear();
+
+        if (
+            !Number.isInteger(selectedYear) ||
+            selectedYear < 2000 ||
+            selectedYear > 2100
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid year is required"
+            });
+        }
+
+        const result = await pool.query(
+            `WITH months AS (
+                SELECT generate_series(
+                    make_date($2, 1, 1),
+                    make_date($2, 12, 1),
+                    interval '1 month'
+                ) AS month
+            ),
+            movement_totals AS (
+                SELECT
+                    DATE_TRUNC('month', created_at) AS month,
+                    SUM(
+                        CASE WHEN movement_type = 'IN'
+                        THEN quantity ELSE 0 END
+                    ) AS stock_in,
+                    SUM(
+                        CASE WHEN movement_type = 'OUT'
+                        THEN quantity ELSE 0 END
+                    ) AS stock_out
+                FROM stock_movements
+                WHERE business_id = $1
+                  AND created_at >= make_date($2, 1, 1)
+                  AND created_at < make_date($2 + 1, 1, 1)
+                GROUP BY DATE_TRUNC('month', created_at)
+            )
+            SELECT
+                TO_CHAR(months.month, 'Mon') AS month,
+                COALESCE(movement_totals.stock_in, 0) AS stock_in,
+                COALESCE(movement_totals.stock_out, 0) AS stock_out
+            FROM months
+            LEFT JOIN movement_totals
+                ON months.month = movement_totals.month
+            ORDER BY months.month`,
+            [business_id, selectedYear]
+        );
+
+        res.status(200).json({
+            success: true,
+            data: result.rows
+        });
+
+    } catch (error) {
+        console.error("Monthly Stock Movements Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch monthly stock movements"
+        });
+    }
+};

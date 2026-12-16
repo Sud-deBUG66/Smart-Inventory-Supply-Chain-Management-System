@@ -31,7 +31,20 @@ function BarCharts({
         <RechartsBarChart data={data}>
           <XAxis dataKey={xAxisKey} stroke={isDark ? "#94A3B8" : "#64748B"} />
 
-          <YAxis stroke={isDark ? "#94A3B8" : "#64748B"} />
+          <YAxis
+            yAxisId="sales"
+            stroke={isDark ? "#94A3B8" : "#64748B"}
+            tickFormatter={(value) => `₹${value / 1000}k`}
+          />
+
+          {secondDataKey && (
+            <YAxis
+              yAxisId="orders"
+              orientation="right"
+              allowDecimals={false}
+              stroke="#10B981"
+            />
+          )}
 
           {grid && (
             <CartesianGrid
@@ -47,14 +60,31 @@ function BarCharts({
               borderRadius: "8px",
               color: theme.palette.text.primary,
             }}
+            formatter={(value, name) =>
+              name === "Orders"
+                ? [value, "Orders"]
+                : [`₹${Number(value).toLocaleString("en-IN")}`, "Sales Revenue"]
+            }
           />
 
-          {secondDataKey && <Legend />}
+          <Legend />
 
-          <Bar dataKey={dataKey} fill="#3B82F6" radius={[5, 5, 0, 0]} />
+          <Bar
+            yAxisId="sales"
+            dataKey={dataKey}
+            name="Sales Revenue"
+            fill="#3B82F6"
+            radius={[5, 5, 0, 0]}
+          />
 
           {secondDataKey && (
-            <Bar dataKey={secondDataKey} fill="#10B981" radius={[5, 5, 0, 0]} />
+            <Bar
+              yAxisId="orders"
+              dataKey={secondDataKey}
+              name="Orders"
+              fill="#10B981"
+              radius={[5, 5, 0, 0]}
+            />
           )}
         </RechartsBarChart>
       </ResponsiveContainer>
