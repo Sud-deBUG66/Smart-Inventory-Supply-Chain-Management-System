@@ -7,6 +7,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Legend,
   ResponsiveContainer,
 } from "recharts";
 import { useTheme } from "@mui/material";
@@ -23,7 +24,21 @@ function Charts({ title, data, grid }) {
         <LineChart data={data}>
           <XAxis dataKey="month" stroke={isDark ? "#94A3B8" : "#64748B"} />
 
-          <YAxis stroke={isDark ? "#94A3B8" : "#64748B"} />
+          {/* Left axis - Revenue */}
+          <YAxis
+            yAxisId="revenue"
+            orientation="left"
+            stroke="#3B82F6"
+            tickFormatter={(value) => `₹${value / 1000}k`}
+          />
+
+          {/* Right axis - Sales count */}
+          <YAxis
+            yAxisId="sales"
+            orientation="right"
+            stroke="#EF4444"
+            allowDecimals={false}
+          />
 
           {grid && (
             <CartesianGrid
@@ -39,20 +54,33 @@ function Charts({ title, data, grid }) {
               borderRadius: "8px",
               color: theme.palette.text.primary,
             }}
+            formatter={(value, name) =>
+              name === "Revenue"
+                ? [`₹${Number(value).toLocaleString("en-IN")}`, name]
+                : [value, "Sales Count"]
+            }
           />
 
+          <Legend />
+
           <Line
+            yAxisId="sales"
             type="monotone"
             dataKey="sales"
+            name="Sales Count"
             stroke="#EF4444"
             strokeWidth={2}
+            dot={{ r: 3 }}
           />
 
           <Line
+            yAxisId="revenue"
             type="monotone"
             dataKey="revenue"
+            name="Revenue"
             stroke="#3B82F6"
             strokeWidth={2}
+            dot={{ r: 3 }}
           />
         </LineChart>
       </ResponsiveContainer>

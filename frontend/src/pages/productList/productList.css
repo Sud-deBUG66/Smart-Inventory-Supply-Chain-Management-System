@@ -1,15 +1,21 @@
+
+/* Main Products Page */
 .productList {
     flex: 4;
-    padding: 25px;
+    width: 100%;
     min-width: 0;
+    padding: 25px;
     color: inherit;
+    box-sizing: border-box;
 }
 
+/* Page Header */
 .productListHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .productListHeader h2 {
@@ -18,6 +24,42 @@
     margin: 0;
 }
 
+/* Summary Cards - Four Columns */
+.productList > .MuiBox-root:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    margin-bottom: 25px;
+}
+
+.productList > .MuiBox-root:nth-child(2) .MuiCard-root {
+    min-width: 0;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.productList > .MuiBox-root:nth-child(2) .MuiCard-root:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+/* Product List Card */
+.productList > .MuiCard-root {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Search and Filters */
+.productList .MuiTextField-root {
+    min-width: 140px;
+}
+
+.productList .MuiInputBase-root {
+    border-radius: 8px;
+}
+
+/* Product Image */
 .productListProduct {
     display: flex;
     align-items: center;
@@ -25,18 +67,46 @@
 }
 
 .productListImg {
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
     object-fit: cover;
 }
 
+/* Product Name Cell */
+.productList .MuiDataGrid-cell[data-field="name"] .MuiBox-root {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px;
+}
+
+/* Table */
+.productList .MuiDataGrid-root {
+    border: none;
+    width: 100%;
+}
+
+.productList .MuiDataGrid-columnHeaders {
+    min-height: 52px !important;
+}
+
+.productList .MuiDataGrid-cell {
+    display: flex;
+    align-items: center;
+}
+
+.productList .MuiDataGrid-row {
+    transition: background-color 0.2s ease;
+}
+
+/* Actions */
 .productListActions {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
+/* Status */
 .productStatus {
     padding: 5px 12px;
     border-radius: 20px;

@@ -82,7 +82,7 @@ function BarCharts({
               yAxisId="orders"
               dataKey={secondDataKey}
               name="Orders"
-              fill="#10B981"
+              fill="#EF4444"
               radius={[5, 5, 0, 0]}
             />
           )}

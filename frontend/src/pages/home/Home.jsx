@@ -60,7 +60,13 @@ function Home() {
           <p>Here's what's happening with your inventory today.</p>
         </div>
 
-        <div className="homeDate">December 14, 2026</div>
+        <div className="homeDate">
+          {new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+        </div>
       </div>
 
       {/* Statistics Cards */}
