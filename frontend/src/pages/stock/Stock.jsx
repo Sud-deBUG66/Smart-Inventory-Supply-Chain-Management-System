@@ -52,8 +52,39 @@ function Stock() {
     }
   };
 
+  const fetchMovements = async () => {
+    try {
+      const response = await API.get("/stocks/movements", {
+        params: {
+          business_id: 1,
+        },
+      });
+
+      const formattedMovements = response.data.movements.map((item) => ({
+        id: item.movement_id,
+        product: item.product_name,
+        type: item.movement_type === "IN" ? "Stock In" : "Stock Out",
+        quantity: Number(item.quantity),
+        reason: item.notes || "—",
+        date: new Date(item.created_at).toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+      }));
+
+      setMovements(formattedMovements);
+    } catch (error) {
+      console.error("Fetch Stock Movements Error:", error);
+      alert(
+        error.response?.data?.message || "Failed to fetch stock movements."
+      );
+    }
+  };
+
   useEffect(() => {
     fetchStocks();
+    fetchMovements();
   }, []);
 
   const totalItems = products.reduce((sum, p) => sum + p.quantity, 0);

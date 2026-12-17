@@ -1,33 +1,47 @@
+
 import React, { useEffect, useState } from "react";
 import "./categories.css";
 import { useTheme } from "@mui/material";
-import { Add, DeleteOutlined, CategoryOutlined } from "@mui/icons-material";
+import {
+  Add,
+  DeleteOutlined,
+  CategoryOutlined,
+  EditOutlined,
+  Close,
+} from "@mui/icons-material";
 import API from "../../api/axios";
 
 function Categories() {
   const theme = useTheme();
 
   const [categories, setCategories] = useState([]);
-
   const [categoryName, setCategoryName] = useState("");
   const [description, setDescription] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const fetchCategories = async () => {
     try {
+      setLoading(true);
+
       const response = await API.get("/categories", {
         params: { business_id: 1 },
       });
 
-      const formattedCategories = response.data.categories.map((category) => ({
-        id: category.category_id,
-        name: category.category_name,
-        description: category.description || "No description",
-      }));
+      const formattedCategories = response.data.categories.map(
+        (category) => ({
+          id: category.category_id,
+          name: category.category_name,
+          description: category.description || "No description",
+        })
+      );
 
       setCategories(formattedCategories);
     } catch (error) {
       console.error("Fetch Categories Error:", error);
       alert("Failed to load categories.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -35,10 +49,19 @@ function Categories() {
     fetchCategories();
   }, []);
 
-  const handleAddCategory = async (e) => {
+  const resetForm = () => {
+    setCategoryName("");
+    setDescription("");
+    setEditingId(null);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!categoryName.trim()) return;
+    if (!categoryName.trim()) {
+      alert("Category name is required.");
+      return;
+    }
 
     try {
       const categoryData = {
@@ -47,19 +70,43 @@ function Categories() {
         description: description.trim(),
       };
 
-      const response = await API.post("/categories", categoryData);
+      let response;
+
+      if (editingId) {
+        response = await API.put(
+          `/categories/${editingId}`,
+          categoryData
+        );
+      } else {
+        response = await API.post("/categories", categoryData);
+      }
 
       alert(response.data.message);
 
+      resetForm();
       await fetchCategories();
-
-      setCategoryName("");
-      setDescription("");
     } catch (error) {
-      console.error("Create Category Error:", error);
+      console.error("Save Category Error:", error);
 
-      alert(error.response?.data?.message || "Failed to create category.");
+      alert(
+        error.response?.data?.message || "Failed to save category."
+      );
     }
+  };
+
+  const handleEdit = (category) => {
+    setEditingId(category.id);
+    setCategoryName(category.name);
+    setDescription(
+      category.description === "No description"
+        ? ""
+        : category.description
+    );
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const handleDelete = async (id) => {
@@ -76,21 +123,28 @@ function Categories() {
 
       alert(response.data.message);
 
+      if (editingId === id) {
+        resetForm();
+      }
+
       await fetchCategories();
     } catch (error) {
       console.error("Delete Category Error:", error);
 
-      alert(error.response?.data?.message || "Failed to delete category.");
+      alert(
+        error.response?.data?.message || "Failed to delete category."
+      );
     }
   };
 
-  
   return (
     <div className={`categories ${theme.palette.mode}`}>
       <div className="categoriesHeader">
         <div>
           <h1 className="categoriesTitle">Categories</h1>
-          <p className="categoriesSubtitle">Manage your product categories</p>
+          <p className="categoriesSubtitle">
+            Manage your product categories
+          </p>
         </div>
 
         <div className="categoryCount">
@@ -101,9 +155,11 @@ function Categories() {
 
       <div className="categoryContent">
         <div className="categoryFormCard">
-          <h3>Add New Category</h3>
+          <h3>
+            {editingId ? "Edit Category" : "Add New Category"}
+          </h3>
 
-          <form onSubmit={handleAddCategory}>
+          <form onSubmit={handleSubmit}>
             <div className="categoryFormItem">
               <label>Category Name</label>
               <input
@@ -125,10 +181,29 @@ function Categories() {
               />
             </div>
 
-            <button type="submit" className="addCategoryButton">
-              <Add fontSize="small" />
-              Add Category
+            <button
+              type="submit"
+              className="addCategoryButton"
+              disabled={loading}
+            >
+              {editingId ? (
+                <EditOutlined fontSize="small" />
+              ) : (
+                <Add fontSize="small" />
+              )}
+              {editingId ? "Update Category" : "Add Category"}
             </button>
+
+            {editingId && (
+              <button
+                type="button"
+                className="cancelCategoryButton"
+                onClick={resetForm}
+              >
+                <Close fontSize="small" />
+                Cancel
+              </button>
+            )}
           </form>
         </div>
 
@@ -149,7 +224,13 @@ function Categories() {
               </thead>
 
               <tbody>
-                {categories.length > 0 ? (
+                {loading ? (
+                  <tr>
+                    <td colSpan="3" className="emptyCategory">
+                      Loading categories...
+                    </td>
+                  </tr>
+                ) : categories.length > 0 ? (
                   categories.map((category) => (
                     <tr key={category.id}>
                       <td>
@@ -158,16 +239,29 @@ function Categories() {
                           {category.name}
                         </div>
                       </td>
+
                       <td>{category.description}</td>
+
                       <td>
-                        <button
-                          type="button"
-                          className="deleteCategoryButton"
-                          onClick={() => handleDelete(category.id)}
-                          aria-label={`Delete ${category.name}`}
-                        >
-                          <DeleteOutlined />
-                        </button>
+                        <div className="categoryActions">
+                          <button
+                            type="button"
+                            className="editCategoryButton"
+                            onClick={() => handleEdit(category)}
+                            aria-label={`Edit ${category.name}`}
+                          >
+                            <EditOutlined />
+                          </button>
+
+                          <button
+                            type="button"
+                            className="deleteCategoryButton"
+                            onClick={() => handleDelete(category.id)}
+                            aria-label={`Delete ${category.name}`}
+                          >
+                            <DeleteOutlined />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))

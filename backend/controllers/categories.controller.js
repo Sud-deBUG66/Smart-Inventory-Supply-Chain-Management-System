@@ -124,3 +124,57 @@ export const deleteCategory = async (req, res) => {
         });
     }
 };
+
+
+
+// UPDATE category
+export const updateCategory = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { business_id, category_name, description } = req.body;
+
+        if (!id || !business_id || !category_name?.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Category ID, business ID and category name are required"
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE categories
+             SET category_name = $1,
+                 description = $2
+             WHERE category_id = $3
+               AND business_id = $4
+             RETURNING *`,
+            [
+                category_name.trim(),
+                description?.trim() || null,
+                id,
+                business_id
+            ]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Category not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Category updated successfully",
+            category: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Update Category Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to update category"
+        });
+    }
+};
+

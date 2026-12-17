@@ -223,6 +223,7 @@ export const getStockMovements = async (req, res) => {
             JOIN products p
                 ON p.product_id = sm.product_id
             WHERE sm.business_id = $1
+             AND p.is_active = TRUE
             ORDER BY sm.created_at DESC`,
             [business_id]
         );

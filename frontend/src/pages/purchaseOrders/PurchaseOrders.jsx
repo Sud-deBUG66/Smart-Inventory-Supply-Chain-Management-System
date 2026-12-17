@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./purchaseOrders.css";
 import { useTheme } from "@mui/material";
 import API from "../../api/axios";
+
 import {
   Add,
   Search,
@@ -10,13 +11,19 @@ import {
   CheckCircleOutlined,
   LocalShippingOutlined,
   Close,
+  DeleteOutline,
 } from "@mui/icons-material";
 
-function PurchaseOrders() {
+const BUSINESS_ID = 1;
+
+const PurchaseOrders = () => {
   const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
 
   const [orders, setOrders] = useState([]);
   const [suppliers, setSuppliers] = useState([]);
+  const [products, setProducts] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
@@ -25,74 +32,91 @@ function PurchaseOrders() {
   const [formData, setFormData] = useState({
     supplierId: "",
     expectedDate: "",
-    items: "",
-    total: "",
+    items: [
+      {
+        productId: "",
+        quantity: 1,
+        unitPrice: "",
+      },
+    ],
   });
 
+  // Fetch purchase orders
   const fetchPurchaseOrders = async () => {
     try {
       const response = await API.get("/purchase-orders", {
-        params: { business_id: 1 },
+        params: { business_id: BUSINESS_ID },
       });
 
-      const formattedOrders = response.data.purchaseOrders.map((order) => ({
-        id: order.purchase_order_id,
-        orderId: order.order_number,
-        supplierId: order.supplier_id,
-        supplier: order.supplier_name,
-        orderDate: new Date(
-          `${String(order.order_date).slice(0, 10)}T00:00:00`
-        ).toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }),
-        expectedDate: new Date(
-          `${String(order.expected_date).slice(0, 10)}T00:00:00`
-        ).toLocaleDateString("en-GB", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }),
-        items: Number(order.item_count),
-        total: Number(order.total_amount),
-        status: order.status,
-      }));
+      const data = response.data.orders || response.data.purchaseOrders || [];
 
-      setOrders(formattedOrders);
+      setOrders(
+        data.map((order) => ({
+          id: order.purchase_order_id,
+          orderNumber: order.order_number,
+          supplier:
+            order.supplier_company || order.supplier_name || "Unknown Supplier",
+          orderDate: order.order_date,
+          expectedDate: order.expected_date,
+          itemCount: order.item_count,
+          totalAmount: Number(order.total_amount || 0),
+          status: order.status,
+        }))
+      );
     } catch (error) {
-      console.error("Fetch Purchase Orders Error:", error);
-      alert("Failed to load purchase orders.");
+      console.error("Error fetching purchase orders:", error);
     }
   };
 
+  // Fetch active suppliers
   const fetchSuppliers = async () => {
     try {
       const response = await API.get("/suppliers", {
-        params: { business_id: 1 },
+        params: { business_id: BUSINESS_ID },
       });
 
-      const activeSuppliers = response.data.suppliers.filter(
-        (supplier) => supplier.status === "Active"
-      );
+      const data = response.data.suppliers || [];
 
-      setSuppliers(activeSuppliers);
+      setSuppliers(data.filter((supplier) => supplier.status === "Active"));
     } catch (error) {
-      console.error("Fetch Suppliers Error:", error);
+      console.error("Error fetching suppliers:", error);
     }
   };
 
+  // Fetch products
+  const fetchProducts = async () => {
+    try {
+      const response = await API.get("/products", {
+        params: { business_id: BUSINESS_ID },
+      });
+
+      const data = response.data.products || [];
+
+      setProducts(data);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
+  };
+
+  // Load all page data
   useEffect(() => {
     const loadData = async () => {
       setLoading(true);
 
-      await Promise.all([fetchPurchaseOrders(), fetchSuppliers()]);
+      await Promise.all([
+        fetchPurchaseOrders(),
+        fetchSuppliers(),
+        fetchProducts(),
+      ]);
 
       setLoading(false);
     };
 
     loadData();
   }, []);
+
+  // Statistics
+  const totalOrders = orders.length;
 
   const pendingOrders = orders.filter(
     (order) => order.status === "Pending"
@@ -106,16 +130,22 @@ function PurchaseOrders() {
     (order) => order.status === "Received"
   ).length;
 
+  // Search and filter
   const filteredOrders = orders.filter((order) => {
     const matchesSearch =
-      order.orderId.toLowerCase().includes(search.toLowerCase()) ||
-      order.supplier.toLowerCase().includes(search.toLowerCase());
+      String(order.orderNumber || "")
+        .toLowerCase()
+        .includes(search.toLowerCase()) ||
+      String(order.supplier || "")
+        .toLowerCase()
+        .includes(search.toLowerCase());
 
     const matchesFilter = filter === "All" || order.status === filter;
 
     return matchesSearch && matchesFilter;
   });
 
+  // Update supplier/date fields
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -123,34 +153,144 @@ function PurchaseOrders() {
     });
   };
 
+  // Add a product row
+  const handleAddItem = () => {
+    setFormData((prev) => ({
+      ...prev,
+      items: [
+        ...prev.items,
+        {
+          productId: "",
+          quantity: 1,
+          unitPrice: "",
+        },
+      ],
+    }));
+  };
+
+  // Remove a product row
+  const handleRemoveItem = (index) => {
+    if (formData.items.length === 1) {
+      alert("At least one product is required.");
+      return;
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      items: prev.items.filter((_, i) => i !== index),
+    }));
+  };
+
+  // Update a product row
+  const handleItemChange = (index, field, value) => {
+    setFormData((prev) => {
+      const updatedItems = [...prev.items];
+
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value,
+      };
+
+      // Set default purchase price when product is selected
+      if (field === "productId") {
+        const selectedProduct = products.find(
+          (product) => String(product.product_id) === String(value)
+        );
+
+        updatedItems[index].unitPrice = selectedProduct
+          ? Number(selectedProduct.purchase_price || 0)
+          : "";
+      }
+
+      return {
+        ...prev,
+        items: updatedItems,
+      };
+    });
+  };
+
+  // Calculate total quantity
+  const totalQuantity = formData.items.reduce(
+    (total, item) => total + Number(item.quantity || 0),
+    0
+  );
+
+  // Calculate total amount
+  const totalAmount = formData.items.reduce(
+    (total, item) =>
+      total + Number(item.quantity || 0) * Number(item.unitPrice || 0),
+    0
+  );
+
+  // Reset form
+  const resetForm = () => {
+    setFormData({
+      supplierId: "",
+      expectedDate: "",
+      items: [
+        {
+          productId: "",
+          quantity: 1,
+          unitPrice: "",
+        },
+      ],
+    });
+  };
+
+  // Create purchase order
   const handleCreateOrder = async (e) => {
     e.preventDefault();
 
+    if (!formData.supplierId) {
+      alert("Please select a supplier.");
+      return;
+    }
+
+    if (!formData.expectedDate) {
+      alert("Please select an expected delivery date.");
+      return;
+    }
+
+    if (formData.items.length === 0) {
+      alert("Please add at least one product.");
+      return;
+    }
+
+    const invalidItem = formData.items.some(
+      (item) =>
+        !item.productId ||
+        Number(item.quantity) <= 0 ||
+        item.unitPrice === "" ||
+        Number(item.unitPrice) < 0
+    );
+
+    if (invalidItem) {
+      alert("Please select valid products, quantities and prices.");
+      return;
+    }
+
+    const payload = {
+      business_id: BUSINESS_ID,
+      supplier_id: Number(formData.supplierId),
+      expected_date: formData.expectedDate,
+      items: formData.items.map((item) => ({
+        product_id: Number(item.productId),
+        quantity: Number(item.quantity),
+        unit_price: Number(item.unitPrice),
+      })),
+    };
+
     try {
-      const orderData = {
-        business_id: 1,
-        supplier_id: Number(formData.supplierId),
-        expected_date: formData.expectedDate,
-        item_count: Number(formData.items),
-        total_amount: Number(formData.total),
-      };
+      await API.post("/purchase-orders", payload);
 
-      const response = await API.post("/purchase-orders", orderData);
-
-      alert(response.data.message);
-
-      await fetchPurchaseOrders();
-
-      setFormData({
-        supplierId: "",
-        expectedDate: "",
-        items: "",
-        total: "",
-      });
+      alert("Purchase order created successfully!");
 
       setShowModal(false);
+      resetForm();
+
+      await fetchPurchaseOrders();
     } catch (error) {
-      console.error("Create Purchase Order Error:", error);
+      console.error("Error creating purchase order:", error);
 
       alert(
         error.response?.data?.message || "Failed to create purchase order."
@@ -158,18 +298,17 @@ function PurchaseOrders() {
     }
   };
 
+  // Update purchase order status
   const handleStatusChange = async (id, status) => {
     try {
       await API.put(`/purchase-orders/${id}/status`, {
-        business_id: 1,
+        business_id: BUSINESS_ID,
         status,
       });
 
       await fetchPurchaseOrders();
-
-      alert("Purchase order status updated successfully!");
     } catch (error) {
-      console.error("Update Purchase Order Status Error:", error);
+      console.error("Error updating order status:", error);
 
       alert(
         error.response?.data?.message ||
@@ -178,12 +317,19 @@ function PurchaseOrders() {
     }
   };
 
+  const formatCurrency = (amount) =>
+    `₹${Number(amount || 0).toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+
   return (
-    <div className={`purchaseOrders ${theme.palette.mode}`}>
+    <div className={`purchaseOrders ${isDark ? "dark" : "light"}`}>
+      {/* Header */}
       <div className="purchaseOrdersHeader">
         <div>
           <h1>Purchase Orders</h1>
-          <p>Manage and track orders from your suppliers</p>
+          <p>Manage supplier purchases and incoming stock.</p>
         </div>
 
         <button
@@ -195,7 +341,7 @@ function PurchaseOrders() {
         </button>
       </div>
 
-      {/* Summary Cards */}
+      {/* Statistics */}
       <div className="purchaseOrderStats">
         <div className="purchaseOrderStatCard">
           <div className="purchaseOrderStatIcon total">
@@ -203,7 +349,7 @@ function PurchaseOrders() {
           </div>
           <div>
             <span>Total Orders</span>
-            <h2>{orders.length}</h2>
+            <h2>{totalOrders}</h2>
           </div>
         </div>
 
@@ -238,11 +384,12 @@ function PurchaseOrders() {
         </div>
       </div>
 
+      {/* Purchase Order List */}
       <div className="purchaseOrderListCard">
         <div className="purchaseOrderListHeader">
           <div>
             <h2>All Purchase Orders</h2>
-            <p>View and manage your supplier orders</p>
+            <p>View and manage your purchase orders.</p>
           </div>
 
           <div className="purchaseOrderFilters">
@@ -250,7 +397,7 @@ function PurchaseOrders() {
               <Search />
               <input
                 type="text"
-                placeholder="Search order or supplier..."
+                placeholder="Search orders..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -277,41 +424,59 @@ function PurchaseOrders() {
                 <th>Items</th>
                 <th>Total Amount</th>
                 <th>Status</th>
-                <th>Update Status</th>
               </tr>
             </thead>
 
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="8" className="emptyOrders">
+                  <td colSpan="7" className="emptyOrders">
                     Loading purchase orders...
                   </td>
                 </tr>
-              ) : filteredOrders.length > 0 ? (
+              ) : filteredOrders.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="emptyOrders">
+                    No purchase orders found.
+                  </td>
+                </tr>
+              ) : (
                 filteredOrders.map((order) => (
                   <tr key={order.id}>
-                    <td className="orderIdCell">{order.orderId}</td>
+                    <td className="orderIdCell">{order.orderNumber}</td>
+
                     <td className="supplierCell">{order.supplier}</td>
-                    <td>{order.orderDate}</td>
-                    <td>{order.expectedDate}</td>
-                    <td>{order.items}</td>
-                    <td className="orderAmount">
-                      ₹{order.total.toLocaleString("en-IN")}
-                    </td>
+
                     <td>
-                      <span
-                        className={`orderStatus ${order.status.toLowerCase()}`}
-                      >
-                        {order.status}
-                      </span>
+                      {order.orderDate
+                        ? new Date(order.orderDate).toLocaleDateString("en-IN")
+                        : "-"}
                     </td>
+
+                    <td>
+                      {order.expectedDate
+                        ? new Date(order.expectedDate).toLocaleDateString(
+                            "en-IN"
+                          )
+                        : "-"}
+                    </td>
+
+                    <td>{order.itemCount}</td>
+
+                    <td className="orderAmount">
+                      {formatCurrency(order.totalAmount)}
+                    </td>
+
                     <td>
                       <select
                         className="orderStatusSelect"
                         value={order.status}
                         onChange={(e) =>
                           handleStatusChange(order.id, e.target.value)
+                        }
+                        disabled={
+                          order.status === "Received" ||
+                          order.status === "Cancelled"
                         }
                       >
                         <option value="Pending">Pending</option>
@@ -322,22 +487,20 @@ function PurchaseOrders() {
                     </td>
                   </tr>
                 ))
-              ) : (
-                <tr>
-                  <td colSpan="8" className="emptyOrders">
-                    No purchase orders found.
-                  </td>
-                </tr>
               )}
             </tbody>
           </table>
         </div>
       </div>
 
+      {/* Create Purchase Order Modal */}
       {showModal && (
         <div
           className="purchaseOrderModalOverlay"
-          onClick={() => setShowModal(false)}
+          onClick={() => {
+            setShowModal(false);
+            resetForm();
+          }}
         >
           <div
             className="purchaseOrderModal"
@@ -346,22 +509,26 @@ function PurchaseOrders() {
             <div className="purchaseOrderModalHeader">
               <div>
                 <h2>Create Purchase Order</h2>
-                <p>Enter the supplier and order details</p>
+                <p>Add supplier and product details.</p>
               </div>
 
               <button
                 type="button"
                 className="closeOrderModal"
-                onClick={() => setShowModal(false)}
-                aria-label="Close"
+                onClick={() => {
+                  setShowModal(false);
+                  resetForm();
+                }}
               >
                 <Close />
               </button>
             </div>
 
             <form onSubmit={handleCreateOrder}>
+              {/* Supplier */}
               <div className="purchaseOrderFormItem">
-                <label>Supplier Name</label>
+                <label>Supplier</label>
+
                 <select
                   name="supplierId"
                   value={formData.supplierId}
@@ -375,57 +542,130 @@ function PurchaseOrders() {
                       key={supplier.supplier_id}
                       value={supplier.supplier_id}
                     >
-                      {supplier.name} - {supplier.company}
+                      {supplier.company_name || supplier.supplier_name}
                     </option>
                   ))}
                 </select>
               </div>
 
+              {/* Expected Date */}
               <div className="purchaseOrderFormItem">
                 <label>Expected Delivery Date</label>
+
                 <input
                   type="date"
                   name="expectedDate"
                   value={formData.expectedDate}
                   onChange={handleChange}
+                  min={new Date().toISOString().split("T")[0]}
                   required
                 />
               </div>
 
-              <div className="purchaseOrderFormGrid">
-                <div className="purchaseOrderFormItem">
-                  <label>Number of Items</label>
-                  <input
-                    type="number"
-                    name="items"
-                    min="1"
-                    placeholder="Enter items"
-                    value={formData.items}
-                    onChange={handleChange}
-                    required
-                  />
+              {/* Product Items */}
+              <div className="purchaseOrderItemsSection">
+                <div className="purchaseOrderItemsHeader">
+                  <h3>Products</h3>
+
+                  <button
+                    type="button"
+                    className="addPurchaseItemButton"
+                    onClick={handleAddItem}
+                  >
+                    <Add fontSize="small" />
+                    Add Product
+                  </button>
                 </div>
 
-                <div className="purchaseOrderFormItem">
-                  <label>Total Amount (₹)</label>
-                  <input
-                    type="number"
-                    name="total"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="Enter amount"
-                    value={formData.total}
-                    onChange={handleChange}
-                    required
-                  />
+                {formData.items.map((item, index) => (
+                  <div className="purchaseOrderProductRow" key={index}>
+                    <div className="purchaseOrderFormItem">
+                      <label>Product</label>
+
+                      <select
+                        value={item.productId}
+                        onChange={(e) =>
+                          handleItemChange(index, "productId", e.target.value)
+                        }
+                        required
+                      >
+                        <option value="">Select Product</option>
+
+                        {products.map((product) => (
+                          <option
+                            key={product.product_id}
+                            value={product.product_id}
+                          >
+                            {product.product_name} ({product.sku})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="purchaseOrderFormItem">
+                      <label>Quantity</label>
+
+                      <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={item.quantity}
+                        onChange={(e) =>
+                          handleItemChange(index, "quantity", e.target.value)
+                        }
+                        required
+                      />
+                    </div>
+
+                    <div className="purchaseOrderFormItem">
+                      <label>Unit Price (₹)</label>
+
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={item.unitPrice}
+                        onChange={(e) =>
+                          handleItemChange(index, "unitPrice", e.target.value)
+                        }
+                        required
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      className="removePurchaseItemButton"
+                      title="Remove product"
+                      onClick={() => handleRemoveItem(index)}
+                    >
+                      <DeleteOutline />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Total */}
+              <div className="purchaseOrderTotal">
+                <div>
+                  <span>Total Quantity: </span>
+                  {totalQuantity}
+                </div>
+
+                <div>
+                  <span>Total Amount: </span>
+                  <strong>{formatCurrency(totalAmount)}</strong>
                 </div>
               </div>
 
+              {/* Actions */}
               <div className="purchaseOrderModalActions">
                 <button
                   type="button"
                   className="cancelOrderButton"
-                  onClick={() => setShowModal(false)}
+                  onClick={() => {
+                    setShowModal(false);
+                    resetForm();
+                  }}
                 >
                   Cancel
                 </button>
@@ -440,6 +680,6 @@ function PurchaseOrders() {
       )}
     </div>
   );
-}
+};
 
 export default PurchaseOrders;

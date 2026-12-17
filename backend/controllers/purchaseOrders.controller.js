@@ -42,122 +42,178 @@ export const getPurchaseOrders = async (req, res) => {
 };
 
 
-// CREATE purchase order
+
 export const createPurchaseOrder = async (req, res) => {
+    const client = await pool.connect();
+
     try {
         const {
             business_id,
             supplier_id,
             expected_date,
-            item_count,
-            total_amount
+            items
         } = req.body;
 
         if (
             !business_id ||
             !supplier_id ||
             !expected_date ||
-            !item_count ||
-            total_amount === undefined
+            !Array.isArray(items) ||
+            items.length === 0
         ) {
             return res.status(400).json({
                 success: false,
-                message: "All required fields must be provided"
+                message: "Supplier, expected date and products are required"
             });
         }
 
-        if (
-            !Number.isInteger(Number(item_count)) ||
-            Number(item_count) <= 0 ||
-            !Number.isFinite(Number(total_amount)) ||
-            Number(total_amount) < 0
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid item count or total amount"
-            });
+        let totalAmount = 0;
+        let totalItems = 0;
+
+        for (const item of items) {
+            const quantity = Number(item.quantity);
+            const unitPrice = Number(item.unit_price);
+
+            if (
+                !item.product_id ||
+                !Number.isInteger(quantity) ||
+                quantity <= 0 ||
+                !Number.isFinite(unitPrice) ||
+                unitPrice < 0
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid product, quantity or unit price"
+                });
+            }
+
+            totalItems += quantity;
+            totalAmount += quantity * unitPrice;
         }
 
-        const supplier = await pool.query(
+        await client.query("BEGIN");
+
+        const supplier = await client.query(
             `SELECT supplier_id
              FROM suppliers
              WHERE supplier_id = $1
-             AND business_id = $2
-             AND status = 'Active'`,
+               AND business_id = $2
+               AND status = 'Active'`,
             [supplier_id, business_id]
         );
 
         if (supplier.rows.length === 0) {
+            await client.query("ROLLBACK");
+
             return res.status(404).json({
                 success: false,
                 message: "Active supplier not found"
             });
         }
 
-        const client = await pool.connect();
-
-        try {
-            await client.query("BEGIN");
-
-            const sequenceResult = await client.query(
-                `SELECT nextval(
-                    pg_get_serial_sequence(
-                        'purchase_orders',
-                        'purchase_order_id'
-                    )
-                ) AS id`
+        // Verify every product belongs to this business
+        for (const item of items) {
+            const product = await client.query(
+                `SELECT product_id
+                 FROM products
+                 WHERE product_id = $1
+                   AND business_id = $2
+                   AND is_active = TRUE`,
+                [item.product_id, business_id]
             );
 
-            const id = sequenceResult.rows[0].id;
-            const orderNumber = `PO-${String(id).padStart(3, "0")}`;
+            if (product.rows.length === 0) {
+                await client.query("ROLLBACK");
 
-            const result = await client.query(
-                `INSERT INTO purchase_orders (
-                    purchase_order_id,
-                    business_id,
-                    supplier_id,
-                    order_number,
-                    expected_date,
-                    item_count,
-                    total_amount
-                )
-                VALUES ($1, $2, $3, $4, $5, $6, $7)
-                RETURNING *`,
-                [
-                    id,
-                    business_id,
-                    supplier_id,
-                    orderNumber,
-                    expected_date,
-                    item_count,
-                    total_amount
-                ]
-            );
-
-            await client.query("COMMIT");
-
-            res.status(201).json({
-                success: true,
-                message: "Purchase order created successfully",
-                purchaseOrder: result.rows[0]
-            });
-
-        } catch (error) {
-            await client.query("ROLLBACK");
-            throw error;
-        } finally {
-            client.release();
+                return res.status(404).json({
+                    success: false,
+                    message: `Product ${item.product_id} not found`
+                });
+            }
         }
 
+        const sequenceResult = await client.query(
+            `SELECT nextval(
+                pg_get_serial_sequence(
+                    'purchase_orders',
+                    'purchase_order_id'
+                )
+            ) AS id`
+        );
+
+        const id = sequenceResult.rows[0].id;
+        const orderNumber = `PO-${String(id).padStart(3, "0")}`;
+
+        const orderResult = await client.query(
+            `INSERT INTO purchase_orders (
+                purchase_order_id,
+                business_id,
+                supplier_id,
+                order_number,
+                expected_date,
+                item_count,
+                total_amount
+            )
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            RETURNING *`,
+            [
+                id,
+                business_id,
+                supplier_id,
+                orderNumber,
+                expected_date,
+                totalItems,
+                totalAmount
+            ]
+        );
+
+        // Save individual products
+        for (const item of items) {
+            const quantity = Number(item.quantity);
+            const unitPrice = Number(item.unit_price);
+
+            await client.query(
+                `INSERT INTO purchase_order_items (
+                    purchase_order_id,
+                    product_id,
+                    quantity,
+                    unit_price,
+                    total_price
+                )
+                VALUES ($1, $2, $3, $4, $5)`,
+                [
+                    id,
+                    item.product_id,
+                    quantity,
+                    unitPrice,
+                    quantity * unitPrice
+                ]
+            );
+        }
+
+        await client.query("COMMIT");
+
+        res.status(201).json({
+            success: true,
+            message: "Purchase order created successfully",
+            purchaseOrder: orderResult.rows[0]
+        });
+
     } catch (error) {
+        await client.query("ROLLBACK");
+
         console.error("Create Purchase Order Error:", error);
 
         res.status(500).json({
             success: false,
             message: "Failed to create purchase order"
         });
+
+    } finally {
+        client.release();
     }
 };
+
 
 
 // UPDATE purchase order status

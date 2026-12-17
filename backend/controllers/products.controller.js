@@ -122,6 +122,8 @@ export const getProductById = async (req, res) => {
 
 
 export const createProduct = async (req, res) => {
+    const client = await pool.connect();
+
     try {
         const {
             business_id,
@@ -134,7 +136,6 @@ export const createProduct = async (req, res) => {
             selling_price,
             unit
         } = req.body;
-
 
         if (
             !business_id ||
@@ -165,8 +166,11 @@ export const createProduct = async (req, res) => {
             });
         }
 
-        const query = `
-            INSERT INTO products (
+        await client.query("BEGIN");
+
+        // 1. Create product
+        const productResult = await client.query(
+            `INSERT INTO products (
                 business_id,
                 category_id,
                 product_name,
@@ -186,37 +190,60 @@ export const createProduct = async (req, res) => {
                 ON c.business_id = b.business_id
             WHERE b.business_id = $1
             AND c.category_id = $2
-            RETURNING *
-        `;
+            RETURNING *`,
+            [
+                businessId,
+                categoryId,
+                product_name.trim(),
+                sku.trim(),
+                barcode || null,
+                description || null,
+                purchasePrice,
+                sellingPrice,
+                unit || "piece"
+            ]
+        );
 
-        const values = [
-            businessId,
-            categoryId,
-            product_name.trim(),
-            sku.trim(),
-            barcode || null,
-            description || null,
-            purchasePrice,
-            sellingPrice,
-            unit || "piece"
-        ];
+        if (productResult.rowCount === 0) {
+            await client.query("ROLLBACK");
 
-        const result = await pool.query(query, values);
-
-        if (result.rowCount === 0) {
             return res.status(400).json({
                 success: false,
                 message: "Business or category not found"
             });
         }
 
+        const newProduct = productResult.rows[0];
+
+        // 2. Automatically create stock record
+        await client.query(
+            `INSERT INTO stocks (
+                business_id,
+                product_id,
+                quantity,
+                min_stock_level
+            )
+            VALUES ($1, $2, $3, $4)`,
+            [
+                businessId,
+                newProduct.product_id,
+                0,
+                5
+            ]
+        );
+
+        // 3. Save both operations
+        await client.query("COMMIT");
+
         return res.status(201).json({
             success: true,
-            message: "Product created successfully",
-            product: result.rows[0]
+            message: "Product and initial stock created successfully",
+            product: newProduct
         });
 
     } catch (error) {
+        await client.query("ROLLBACK");
+
         console.error("Create Product Error:", error);
 
         if (error.code === "23505") {
@@ -228,8 +255,11 @@ export const createProduct = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "Failed to create product"
+            message: "Failed to create product and stock"
         });
+
+    } finally {
+        client.release();
     }
 };
 

@@ -421,3 +421,117 @@
 .saveOrderButton:hover {
     background: #1D4ED8;
 }
+
+
+/* Purchase Order Product Items */
+
+.purchaseOrderItemsSection {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.purchaseOrderItemsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.purchaseOrderItemsHeader h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.addPurchaseItemButton {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.purchaseOrderProductRow {
+    display: grid;
+    grid-template-columns: 2fr 0.8fr 1fr auto;
+    align-items: end;
+    gap: 10px;
+    padding: 13px;
+    margin-bottom: 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+.dark .purchaseOrderProductRow {
+    border-color: #334155;
+}
+
+.purchaseOrderProductRow .purchaseOrderFormItem {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.purchaseOrderFormItem select {
+    width: 100%;
+    padding: 11px 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    outline: none;
+    background: #F8FAFC;
+    color: #1E293B;
+    font-size: 12px;
+}
+
+.dark .purchaseOrderFormItem select {
+    background: #0B1120;
+    border-color: #334155;
+    color: #F8FAFC;
+}
+
+.purchaseOrderFormItem select option {
+    background: #151F32;
+    color: #fff;
+}
+
+.dark .purchaseOrderProductRow input {
+    color-scheme: dark;
+}
+
+.removePurchaseItemButton {
+    width: 36px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #EF4444;
+    cursor: pointer;
+}
+
+.purchaseOrderTotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.10);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.purchaseOrderTotal strong {
+    color: #3B82F6;
+    font-size: 19px;
+}
+
+
+
